@@ -309,14 +309,14 @@ h1.title {
   top: 4px;
   width: 40px;
   height: 40px;
-  background-color: rgb(var(--color-accent));
+  background-color: #e6effc;
   border-radius: 6px;
   border: none;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ui-navy);
+  color: #0b6fe8;
   transition: transform 0.2s ease-out, background-color 0.2s ease;
 }
 
@@ -326,13 +326,18 @@ h1.title {
 }
 
 .header-search__button:hover {
-  background-color: #ffe066;
+  background-color: #d6e4fa;
   transform: scale(1.05);
 }
 
 .header-search__button:active {
-  background-color: #ffcf4d;
   transform: scale(0.90);
+}
+
+.header-search__button:focus-visible {
+  outline: 2px solid #0b6fe8;
+  outline-offset: 2px;
+  box-shadow: none;
 }
 
 .header-search__reset {
