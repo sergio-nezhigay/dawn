@@ -1,0 +1,22 @@
+{%- comment -%}
+  Shopify's default rules, plus one change: keep crawlers off site search.
+  Shopify dropped "Disallow: /search" from its default in Oct 2026; Googlebot then
+  crawled thousands of junk search pages (noindex) and product links with
+  ?_pos/_sid/_ss tracking params. Locale paths are listed explicitly (no /*/search
+  wildcard) so no product or collection handle starting with "search" is caught.
+{%- endcomment -%}
+{%- for group in robots.default_groups -%}
+  {{- group.user_agent }}
+  {%- for rule in group.rules %}
+{{ rule }}
+  {%- endfor -%}
+  {%- if group.user_agent.value == '*' %}
+Disallow: /search
+Disallow: /ru/search
+Disallow: /en/search
+  {%- endif -%}
+  {%- if group.sitemap != blank %}
+{{ group.sitemap }}
+  {%- endif %}
+
+{% endfor -%}
