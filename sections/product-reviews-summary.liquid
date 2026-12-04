@@ -47,7 +47,7 @@
       assign rev_score = chunk | split: "data-score='" | slice: 1 | first | split: "'" | first | plus: 0
       assign rev_date = chunk | split: "datetime='" | slice: 1 | first | split: "'" | first
       assign author = chunk | split: "jdgm-rev__author'>" | slice: 1 | first | split: '</span>' | first | strip
-      assign title = chunk | split: "jdgm-rev__title'>" | slice: 1 | first | split: '</b>' | first | strip_html | strip
+      assign title = chunk | split: "jdgm-rev__title'>" | slice: 1 | first | split: '<' | first | strip
       assign body = chunk | split: "jdgm-rev__body'>" | slice: 1 | first | split: '</div>' | first | strip_html | strip
       assign judgeme_title = chunk | split: "data-product-title='" | slice: 1 | first | split: "'" | first
 
