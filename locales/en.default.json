@@ -227,14 +227,7 @@
         "text_memory_sodimm": "Send us your laptop model and we'll check compatibility",
         "text_memory_dimm": "Send us your PC or motherboard model and we'll check compatibility",
         "text_memory": "Send us your laptop or PC model and we'll check compatibility",
-        "text_adapter": "Send us your laptop model and we'll check",
-        "draft_intro_html": "Hello! Will {{ title }} fit?",
-        "draft_intro_sku_html": "Hello! Will {{ title }} (SKU {{ sku }}) fit?",
-        "draft_model_memory_sodimm_html": "Laptop model:",
-        "draft_model_memory_dimm_html": "PC or motherboard model:",
-        "draft_model_memory_html": "Laptop or PC model:",
-        "draft_model_adapter_html": "Laptop model:",
-        "draft_installed_html": "Memory installed now (if you know):"
+        "text_adapter": "Send us your laptop model and we'll check"
       },
       "features": {
         "warranty": "Warranty",
@@ -653,7 +646,6 @@
       "pin_note": "HP and Dell plugs with a centre pin (4.5×3.0, 7.4×5.0): some models charge more slowly with a universal cable.",
       "powerbank_note": "Charging from a power bank? It needs USB-C Power Delivery at 20 V and 65 W or more.",
       "help_heading": "Not sure? Send us your laptop model and we'll pick one",
-      "draft_intro_html": "Hello! (from the laptop charger adapters catalog)",
       "all_sizes": "Show all sizes"
     },
     "help_card": {
@@ -666,10 +658,8 @@
       "charger_text": "The plug size is printed on the old charger label. Can't find it? Send us the laptop model and we'll help.",
       "ram_title": "Not sure which one fits?",
       "ram_text": "Type and speed are printed on the old module label: PC4-3200 = DDR4 3200 MHz. Can't find it? Send us the laptop or PC model and we'll help.",
-      "ram_intro_html": "Hello! (from the RAM catalog)",
       "ssd_title": "Not sure which one fits?",
-      "ssd_text": "Size and type are printed on the old drive label (2280, NVMe or SATA). Can't find it? Send us the laptop model and we'll help.",
-      "ssd_intro_html": "Hello! (from the SSD catalog)"
+      "ssd_text": "Size and type are printed on the old drive label (2280, NVMe or SATA). Can't find it? Send us the laptop model and we'll help."
     },
     "home_fit_check": {
       "heading": "We'll check compatibility",
@@ -692,13 +682,6 @@
       "ai_button": "Get an answer now",
       "ai_note": "AI assistant, answer within a minute",
       "manager": "Or ask a manager:",
-      "draft_intro_html": "Hello! (from the homepage)",
-      "draft_goal_html": "Looking for: {{ goal }}",
-      "draft_installed_html": "Installed now: {{ installed }}",
-      "goal_name_memory_html": "memory",
-      "goal_name_charger_html": "a laptop charging cable",
-      "goal_name_adapter_html": "an adapter",
-      "goal_name_ssd_html": "SSD drive",
       "conditions_heading": "Terms without fine print",
       "shipping_title": "Dispatch",
       "shipping_value": "Within 1–2 working days",

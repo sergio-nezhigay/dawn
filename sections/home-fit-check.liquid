@@ -21,7 +21,7 @@
     {%- comment -%}
       Starts without the AI button: home-fit-check.js shows it once the chat exposes window.ShopAIChat.open
     {%- endcomment -%}
-    <form class="home-fit__form home-fit__form--noai" id="fit" novalidate data-fit>
+    <form class="home-fit__form home-fit__form--noai" id="fit" novalidate data-fit="home">
       <h2 class="ui-heading">{{ 'sections.home_fit_check.heading' | t }}</h2>
       <p class="home-fit__text">{{ 'sections.home_fit_check.text' | t }}</p>
 
@@ -73,27 +73,20 @@
         <a href="{{ phone_href }}" data-channel="phone">{{ phone }}</a>
       </div>
 
-      {%- comment -%} Strings for the pre-typed message; the %goal%/%installed% slots are filled in by JS {%- endcomment -%}
+      {%- comment -%} On-screen field wording per goal, swapped in by JS (the pre-typed message itself lives in JS) {%- endcomment -%}
       <script type="application/json" data-fit-strings>
         {
-          "intro": {{ 'sections.home_fit_check.draft_intro_html' | t | json }},
-          "goal": {{ 'sections.home_fit_check.draft_goal_html' | t: goal: '%goal%' | json }},
-          "installed": {{ 'sections.home_fit_check.draft_installed_html' | t: installed: '%installed%' | json }},
-          "goals": {
-            {%- for goal in goals -%}
-              {%- liquid
-                assign name_key = 'sections.home_fit_check.goal_name_' | append: goal | append: '_html'
-                assign label_key = 'sections.home_fit_check.label_' | append: goal | append: '_html'
-                assign placeholder_key = 'sections.home_fit_check.placeholder_' | append: goal | append: '_html'
-              -%}
-              {{ goal | json }}: {
-                "name": {{ name_key | t | json }},
-                "label": {{ label_key | t | json }},
-                "placeholder": {{ placeholder_key | t | json }}
-              }
-              {%- unless forloop.last %},{% endunless -%}
-            {%- endfor -%}
-          }
+          {%- for goal in goals -%}
+            {%- liquid
+              assign label_key = 'sections.home_fit_check.label_' | append: goal | append: '_html'
+              assign placeholder_key = 'sections.home_fit_check.placeholder_' | append: goal | append: '_html'
+            -%}
+            {{ goal | json }}: {
+              "label": {{ label_key | t | json }},
+              "placeholder": {{ placeholder_key | t | json }}
+            }
+            {%- unless forloop.last %},{% endunless -%}
+          {%- endfor -%}
         }
       </script>
     </form>

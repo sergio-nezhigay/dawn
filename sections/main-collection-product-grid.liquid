@@ -305,14 +305,12 @@
             assign help_goal = 'memory'
           endif
           assign help_heading = 'sections.help_card.form_heading' | t
-          assign help_intro_key = 'sections.help_card.' | append: help_kind | append: '_intro_html'
-          assign help_intro = help_intro_key | t
         -%}
         <dialog class="help-dialog" id="{{ help_dialog_id }}" aria-label="{{ help_heading | escape }}">
           <button type="button" class="help-dialog__close" data-fit-close aria-label="{{ 'accessibility.close' | t }}">
             <span class="svg-wrapper">{{- 'icon-close.svg' | inline_asset_content -}}</span>
           </button>
-          {% render 'help-form', goal: help_goal, id: section.id, heading: help_heading, intro: help_intro %}
+          {% render 'help-form', goal: help_goal, id: section.id, heading: help_heading %}
         </dialog>
       {%- endif -%}
     </div>

@@ -7,17 +7,26 @@ const fitStrings = (form) => {
 };
 const fitGoal = (form) => form.querySelector('input[name="goal"]:checked').value;
 
-// The "from the homepage" marker in the intro keeps these messages apart from the product-page fit check
+// The pre-typed message is always Ukrainian, whatever the page language: visitors on /en/ often don't read English.
+// The intro names where it came from (data-fit), which keeps these apart from the product-page fit check.
+const FIT_INTRO = {
+  home: 'Вітаю! (з головної)',
+  charger: 'Вітаю! (з каталогу перехідників для зарядки ноутбука)',
+  memory: "Вітаю! (з каталогу оперативної пам'яті)",
+  ssd: 'Вітаю! (з каталогу SSD дисків)',
+};
+const FIT_GOAL = {
+  memory: ["пам'ять", 'Модель ноутбука або ПК'],
+  charger: ['кабель для зарядки ноутбука', 'Модель ноутбука'],
+  adapter: ['перехідник', "Що з чим з'єднати"],
+  ssd: ['SSD диск', 'Модель ноутбука або ПК'],
+};
 const fitDraft = (form) => {
-  const strings = fitStrings(form);
   const goal = fitGoal(form);
-  const lines = [
-    strings.intro,
-    strings.goal.replace('%goal%', strings.goals[goal].name),
-    `${strings.goals[goal].label}: ${form.elements.model.value.trim()}`,
-  ];
+  const [name, label] = FIT_GOAL[goal];
+  const lines = [FIT_INTRO[form.dataset.fit], `Шукаю: ${name}`, `${label}: ${form.elements.model.value.trim()}`];
   const installed = form.elements.installed.value.trim();
-  if (goal === 'memory' && installed) lines.push(strings.installed.replace('%installed%', installed));
+  if (goal === 'memory' && installed) lines.push(`Стоїть зараз: ${installed}`);
   return lines.join('\n');
 };
 
@@ -32,7 +41,7 @@ const updateFitLinks = (form) => {
 };
 
 const setFitGoal = (form, goal) => {
-  const { label, placeholder } = fitStrings(form).goals[goal];
+  const { label, placeholder } = fitStrings(form)[goal];
   form.querySelector(`input[name="goal"][value="${goal}"]`).checked = true;
   form.querySelector('[data-fit-label]').textContent = label;
   form.elements.model.placeholder = placeholder;

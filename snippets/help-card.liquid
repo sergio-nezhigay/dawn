@@ -43,13 +43,9 @@
         {{- 'sections.help_card.button' | t -}}
       </a>
     {%- else -%}
-      {%- liquid
-        assign intro_key = 'sections.help_card.' | append: kind | append: '_intro_html'
-        assign draft = intro_key | t | url_encode | replace: '+', '%20'
-      -%}
       <a
         class="help-card__btn"
-        href="{% render 'messenger-link', channel: 'telegram', draft: draft %}"
+        href="{% render 'messenger-link', channel: 'telegram' %}"
         target="_blank"
         rel="noopener"
         data-fit-open="{{ dialog_id }}"

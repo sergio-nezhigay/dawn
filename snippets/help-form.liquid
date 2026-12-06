@@ -4,10 +4,9 @@
   of the collection help card. Starts without the AI button: home-fit-check.js shows it once the chat exposes
   window.ShopAIChat.open. The page loads home-fit-check.js itself (once). Styles: assets/component-help-card.css.
 
-  @param {string} goal - charger, memory or ssd (picks the sections.home_fit_check label/placeholder/name keys)
+  @param {string} goal - charger, memory or ssd (picks the label/placeholder keys and the pre-typed message's intro)
   @param {string} id - Unique suffix for the field ids (section id)
   @param {string} heading - Translated heading
-  @param {string} intro - Translated first line of the pre-typed message (says which catalog it came from)
 {%- enddoc -%}
 {%- liquid
   capture phone
@@ -21,9 +20,8 @@
   assign error_id = 'HelpError-' | append: id
   assign label_key = 'sections.home_fit_check.label_' | append: goal | append: '_html'
   assign placeholder_key = 'sections.home_fit_check.placeholder_' | append: goal | append: '_html'
-  assign name_key = 'sections.home_fit_check.goal_name_' | append: goal | append: '_html'
 -%}
-<form class="help-form home-fit__form--noai" novalidate data-fit>
+<form class="help-form home-fit__form--noai" novalidate data-fit="{{ goal }}">
   <h2 class="help-form__heading">{{ heading }}</h2>
   <input type="radio" name="goal" value="{{ goal }}" checked hidden>
   <label for="{{ model_id }}" data-fit-label>{{ label_key | t }}</label>
@@ -49,18 +47,4 @@
     <a href="{% render 'messenger-link', channel: 'viber', draft: '' %}" class="help-form__viber" data-channel="viber">Viber</a>
     <a href="{{ phone_href }}" data-channel="phone">{{ phone }}</a>
   </p>
-  <script type="application/json" data-fit-strings>
-    {
-      "intro": {{ intro | json }},
-      "goal": {{ 'sections.home_fit_check.draft_goal_html' | t: goal: '%goal%' | json }},
-      "installed": {{ 'sections.home_fit_check.draft_installed_html' | t: installed: '%installed%' | json }},
-      "goals": {
-        {{ goal | json }}: {
-          "name": {{ name_key | t | json }},
-          "label": {{ label_key | t | json }},
-          "placeholder": {{ placeholder_key | t | json }}
-        }
-      }
-    }
-  </script>
 </form>
