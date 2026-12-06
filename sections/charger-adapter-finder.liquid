@@ -201,11 +201,8 @@
         <p class="charger-finder__note">{{ 'sections.charger_finder.powerbank_note' | t }}</p>
 
         {%- comment -%} Same fit-check contract as the homepage, goal fixed to "charger" {%- endcomment -%}
-        {%- liquid
-          assign help_heading = 'sections.charger_finder.help_heading' | t
-          assign help_intro = 'sections.charger_finder.draft_intro_html' | t
-        -%}
-        {% render 'help-form', goal: 'charger', id: section.id, heading: help_heading, intro: help_intro %}
+        {%- assign help_heading = 'sections.charger_finder.help_heading' | t -%}
+        {% render 'help-form', goal: 'charger', id: section.id, heading: help_heading %}
       </div>
     </details>
   </div>
