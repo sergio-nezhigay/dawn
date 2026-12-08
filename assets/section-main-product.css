@@ -232,7 +232,7 @@ product-info {
   margin: 2.4rem 0 0.8rem;
 }
 
-/* Supplier tables fit the screen: long words in cells and long links break onto the next line;
+/* Supplier tables fit the screen: long links break onto the next line;
    a table that still cannot fit swipes sideways. */
 .description__text table {
   display: block;
@@ -240,9 +240,13 @@ product-info {
   overflow-x: auto;
 }
 
-.description__text :is(td, th, a) {
+/* break-word, not anywhere: anywhere lets a label column shrink to one letter */
+.description__text :is(td, th) {
+  overflow-wrap: break-word;
+}
+
+.description__text a {
   overflow-wrap: anywhere;
-  hyphens: auto;
 }
 
 /* Supplier code after the product title, only in browsers switched on with ?staff=1 */
