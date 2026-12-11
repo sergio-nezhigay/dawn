@@ -965,6 +965,11 @@
           }
         },
         "accept_marketing_checkbox_label": "Согласен получать письма о моём заказе"
+      },
+      "remote_merchandise_only": {
+        "detail_item_label": {
+          "other": "{{ count }} товаров"
+        }
       }
     },
     "collections": {
@@ -990,7 +995,8 @@
       "shipping": {
         "free": "По тарифам перевозчика",
         "free_shipping_discount": "По тарифам перевозчика",
-        "address_map_marker": "Адрес доставки"
+        "address_map_marker": "Адрес доставки",
+        "method": "Доставка"
       },
       "contact_information": "Контактная информация",
       "subtotal": "Итого",
