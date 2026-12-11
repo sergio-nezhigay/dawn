@@ -857,7 +857,10 @@
     },
     "checkout": {
       "payment": {
-        "card_fields_unavailable_html": "Credit and debit card payments are currently unavailable.<br> <a href=\"%{current_url}\">Refresh the page</a> or try again later.",
+        "card_fields_unavailable_html": {
+          "few": "Credit and debit card payments are currently unavailable.<br><a href=\"%{current_url}\">Refresh this page</a> or try another payment method.",
+          "many": "Credit and debit card payments are currently unavailable.<br><a href=\"%{current_url}\">Refresh this page</a> or try another payment method."
+        },
         "crypto_payment_method": {
           "cashback_descriptor": {
             "few": "You will receive cashback in %{count} days",
@@ -1057,7 +1060,8 @@
       "remote_merchandise_only": {
         "detail_item_label": {
           "few": "Units: {{count}}",
-          "many": "Units: {{count}}"
+          "many": "Units: {{count}}",
+          "other": "{{ count }} items"
         }
       },
       "stock": {
@@ -1419,6 +1423,18 @@
           "ship_separately": {
             "few": "send separately",
             "many": "send separately"
+          },
+          "select_location_or_remove_items": {
+            "few": "Select a different pickup point or remove them.",
+            "many": "Select a different pickup point or remove them."
+          },
+          "ship_items_separately": {
+            "few": "Send items separately",
+            "many": "Send items separately"
+          },
+          "select_location_or_ship_separately": {
+            "few": "Choose a different pickup point or ship them separately.",
+            "many": "Choose a different pickup point or ship them separately."
           }
         },
         "bundle_removal_modal": {
@@ -1426,6 +1442,14 @@
             "few": "The items “{{items}}” are part of the “{{bundle}}” bundle. The remaining items in the bundle will also be deleted.",
             "many": "The items “{{items}}” are part of the “{{bundle}}” bundle. The remaining items in the bundle will also be deleted."
           }
+        },
+        "available_item_count": {
+          "few": "Units available: %{available} out of %{count}",
+          "many": "Units available: %{available} out of %{count}"
+        },
+        "available_of_item_count": {
+          "few": "Units: %{available} of %{count}",
+          "many": "Units: %{available} of %{count}"
         }
       },
       "split_delivery": {
@@ -1603,6 +1627,12 @@
           "few": "This order will be delivered to the address provided by {{merchant}}. Select a delivery address.",
           "many": "This order will be delivered to the address provided by {{merchant}}. Select a delivery address."
         }
+      },
+      "wallets": {
+        "first_shipment_shipping_option": {
+          "few": "First shipments: {{options}}",
+          "many": "First shipments: {{options}}"
+        }
       }
     },
     "errors": {
@@ -1656,7 +1686,8 @@
       },
       "shipping": {
         "free_shipping_discount": "According to the carrier's rates",
-        "address_map_marker": "Delivery address"
+        "address_map_marker": "Delivery address",
+        "method": "Delivery"
       },
       "subtotal": "Summary",
       "returns": {
@@ -1752,6 +1783,10 @@
             "many": "These products are not available in your country or region."
           },
           "heading": {
+            "few": "Products are unavailable",
+            "many": "Products are unavailable"
+          },
+          "heading_no_cart": {
             "few": "Products are unavailable",
             "many": "Products are unavailable"
           }
