@@ -165,7 +165,7 @@
 
     {% if t == 'product' %}
       {%- capture chevron -%}
-        <svg class="breadcrumbs__chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="breadcrumbs__chevron" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       {%- endcapture -%}
       <a class="breadcrumbs__up" href="{{ up_url }}">{{ chevron }}<span class="breadcrumbs__label">{{ up_title | escape }}</span></a>
       <a class="breadcrumbs__back" href="#" hidden>{{ chevron }}<span class="breadcrumbs__label"></span></a>
