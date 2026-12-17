@@ -857,10 +857,7 @@
     },
     "checkout": {
       "payment": {
-        "card_fields_unavailable_html": {
-          "few": "Credit and debit card payments are currently unavailable.<br><a href=\"%{current_url}\">Refresh this page</a> or try another payment method.",
-          "many": "Credit and debit card payments are currently unavailable.<br><a href=\"%{current_url}\">Refresh this page</a> or try another payment method."
-        },
+        "card_fields_unavailable_html": "Credit and debit card payments are currently unavailable.<br> <a href=\"%{current_url}\">Refresh the page</a> or try again later.",
         "crypto_payment_method": {
           "cashback_descriptor": {
             "few": "You will receive cashback in %{count} days",
@@ -1553,6 +1550,24 @@
           "first_cycles": {
             "few": "First %{count} payments of %{total_price}",
             "many": "First %{count} payments of %{total_price}"
+          },
+          "following_cycles_by_interval": {
+            "week": {
+              "few": ", then — %{total_price} every %{count} weeks",
+              "many": ", then — %{total_price} every %{count} weeks"
+            },
+            "year": {
+              "few": ", then — %{total_price} every %{count} years",
+              "many": ", then — %{total_price} every %{count} years"
+            },
+            "month": {
+              "few": ", then — %{total_price} every %{count} months",
+              "many": ", then — %{total_price} every %{count} months"
+            },
+            "day": {
+              "few": ", then — %{total_price} every %{count} days",
+              "many": ", then — %{total_price} every %{count} days"
+            }
           }
         },
         "recurring_total_intervals": {
@@ -1577,6 +1592,24 @@
           "first_cycles": {
             "few": ", then %{count} payments of %{total_price}",
             "many": ", then %{count} payments of %{total_price}"
+          }
+        },
+        "recurring_totals_by_interval": {
+          "day": {
+            "few": "%{total_price} every %{count} days",
+            "many": "%{total_price} every %{count} days"
+          },
+          "week": {
+            "few": "%{total_price} every %{count} weeks",
+            "many": "%{total_price} every %{count} weeks"
+          },
+          "year": {
+            "few": "%{total_price} every %{count} years",
+            "many": "%{total_price} once every %{count} years"
+          },
+          "month": {
+            "few": "%{total_price} every %{count} months",
+            "many": "%{total_price} every %{count} months"
           }
         }
       },
@@ -1693,7 +1726,25 @@
       "returns": {
         "return_and_refund_modal_header": "Warranty and Returns"
       },
-      "log_in": "Log in to your account"
+      "log_in": "Log in to your account",
+      "due_after_checkout": {
+        "day": {
+          "few": "To be paid within {{count}} days after placing the order",
+          "many": "To be paid within {{count}} days after placing the order"
+        },
+        "week": {
+          "few": "To be paid within {{count}} weeks after placing the order",
+          "many": "To be paid within {{count}} weeks after placing the order"
+        },
+        "month": {
+          "few": "To be paid within {{count}} months after placing the order",
+          "many": "Pay within {{count}} months after placing the order"
+        },
+        "year": {
+          "few": "Payment due {{count}} years after placing the order",
+          "many": "Payable within {{count}} years after placing the order"
+        }
+      }
     },
     "orders": {
       "order_list": {
@@ -1848,6 +1899,30 @@
             "banner_overdue_for_single_fulfillment": {
               "few": "Payment of {{amount}} is {{count}} days overdue. {{link}}",
               "many": "Payment of {{amount}} is {{count}} days overdue. {{link}}"
+            }
+          },
+          "draft": {
+            "submitted": {
+              "balance": {
+                "due_after_checkout": {
+                  "day": {
+                    "few": "The remaining balance must be paid within {{count}} days after placing the order.",
+                    "many": "The remaining balance must be paid within {{count}} days after placing the order."
+                  },
+                  "week": {
+                    "few": "The remaining balance must be paid within {{count}} weeks after placing the order.",
+                    "many": "The remaining balance must be paid within {{count}} weeks after placing the order."
+                  },
+                  "month": {
+                    "few": "The remaining balance must be paid within {{count}} months after placing the order.",
+                    "many": "The remaining balance must be paid within {{count}} months after placing the order."
+                  },
+                  "year": {
+                    "few": "The remaining balance must be paid within {{count}} years after placing the order.",
+                    "many": "The remaining balance must be paid within {{count}} years after placing the order."
+                  }
+                }
+              }
             }
           }
         }
