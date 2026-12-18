@@ -1000,6 +1000,11 @@
       },
       "contact_information": "Контактная информация",
       "subtotal": "Итого",
+      "payment": {
+        "status": {
+          "unpaid": "По выбранному способу оплаты"
+        }
+      },
       "returns": {
         "return_and_refund_modal_header": "Гарантия и возврат товара"
       },

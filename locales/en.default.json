@@ -1718,11 +1718,17 @@
         "many": "Subtotal · Units: {{count}}"
       },
       "shipping": {
+        "free": "According to the carrier's rates",
         "free_shipping_discount": "According to the carrier's rates",
         "address_map_marker": "Delivery address",
         "method": "Delivery"
       },
-      "subtotal": "Summary",
+      "subtotal": "Subtotal",
+      "payment": {
+        "status": {
+          "unpaid": "As per the chosen payment method"
+        }
+      },
       "returns": {
         "return_and_refund_modal_header": "Warranty and Returns"
       },
