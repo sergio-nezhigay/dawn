@@ -1127,7 +1127,12 @@
         "address": "Адреса доставки",
         "address_map_marker": "Адреса доставки"
       },
-      "subtotal": "Підсума",
+      "subtotal": "Підсумок",
+      "payment": {
+        "status": {
+          "unpaid": "За обраним способом оплати"
+        }
+      },
       "returns": {
         "return_and_refund_modal_header": "Гарантія та повернення товару"
       },
@@ -1136,8 +1141,8 @@
       "contact_information": "Контактна інформація",
       "billing_address": "Платник",
       "subtotal_label_with_quantity": {
-        "one": "Підсума",
-        "other": "Підсума - {{ count }}шт"
+        "one": "Підсумок",
+        "other": "Підсумок · {{ count }} шт"
       },
       "marketing_checkbox_label": "Ваш контакт"
     },
