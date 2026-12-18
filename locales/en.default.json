@@ -1751,13 +1751,16 @@
         "payment_status": {
           "table_view": {
             "paid": "Paid",
-            "due_without_date": "appropriate",
+            "due_without_date": "As per the chosen payment method",
             "payment_not_due": "The deadline has not yet come.",
             "pay_to_confirm": "Pay to confirm",
             "due_on_fulfillment": "Subject to execution",
             "due_today": "Deadline today",
             "overdue": "Expired",
             "due": "Deadline {{date}}"
+          },
+          "list_view": {
+            "due_without_date": "As per the chosen payment method"
           }
         },
         "table_view": "Show table view",
@@ -1777,6 +1780,7 @@
         },
         "preparing_for_shipping_description": "These items are being prepared for shipment.",
         "confirmed_description": "We have received your order.",
+        "confirmed_description_awaiting_payment": "We've received your order and are preparing it for shipping.",
         "on_its_way_description": "This cargo is already on its way.",
         "on_its_way_title": "Your shipment is already on its way.",
         "out_for_delivery_description": "This cargo is ready for delivery.",

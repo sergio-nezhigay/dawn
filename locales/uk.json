@@ -1145,14 +1145,17 @@
       "order_list": {
         "payment_status": {
           "table_view": {
-            "paid": "Платний",
-            "due_without_date": "належний",
+            "paid": "Оплачено",
+            "due_without_date": "За обраним способом оплати",
             "payment_not_due": "Ще не настав термін",
             "pay_to_confirm": "Оплатіть для підтвердження",
             "due_on_fulfillment": "Підлягає виконанню",
             "due_today": "Термін виконання сьогодні",
             "overdue": "Прострочена",
             "due": "Термін {{date}}"
+          },
+          "list_view": {
+            "due_without_date": "За обраним способом оплати"
           }
         },
         "table_view": "Показати вигляд таблиці",
@@ -1168,6 +1171,7 @@
         },
         "preparing_for_shipping_description": "Ці предмети готуються до відправлення.",
         "confirmed_description": "Ми отримали ваше замовлення.",
+        "confirmed_description_awaiting_payment": "Ми отримали ваше замовлення і готуємо його до відправки.",
         "on_its_way_description": "Цей вантаж уже в дорозі.",
         "on_its_way_title": "Ваше відправлення вже в дорозі",
         "out_for_delivery_description": "Цей вантаж готовий до доставки.",

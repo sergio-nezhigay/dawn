@@ -1009,14 +1009,17 @@
       "order_list": {
         "payment_status": {
           "table_view": {
-            "paid": "Платный",
-            "due_without_date": "должный",
+            "paid": "Оплачено",
+            "due_without_date": "По выбранному способу оплаты",
             "payment_not_due": "Еще не наступил срок",
             "pay_to_confirm": "Оплатите для подтверждения",
             "due_on_fulfillment": "Подлежит исполнению",
             "due_today": "Срок выполнения сегодня",
             "overdue": "Просроченная",
             "due": "Термин {{date}}"
+          },
+          "list_view": {
+            "due_without_date": "По выбранному способу оплаты"
           }
         },
         "table_view": "Показать вид таблицы",
@@ -1032,6 +1035,7 @@
         },
         "preparing_for_shipping_description": "Эти предметы готовятся к отправке.",
         "confirmed_description": "Мы получили ваш заказ.",
+        "confirmed_description_awaiting_payment": "Мы получили ваш заказ и готовим его к отправке.",
         "on_its_way_description": "Этот груз уже в пути.",
         "on_its_way_title": "Ваша отправка уже в пути",
         "out_for_delivery_description": "Этот груз готов к доставке.",
