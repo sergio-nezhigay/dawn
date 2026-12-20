@@ -3,8 +3,7 @@
  * Shared "show more / show less" disclosure for the product description (mobile
  * inline block, desktop inline block in the buy column, desktop wide card in
  * sections/main-product.liquid) and the collection description
- * (sections/collection-description.liquid). Opening and closing are instant: no
- * height animation, so the button never slides away from the reader's finger.
+ * (sections/collection-description.liquid).
  *
  * Two separate states:
  * - "fits": the whole text shows without a clamp, so no button. Measured on
@@ -14,17 +13,51 @@
  *   never flash it.
  * - "open": the reader's own choice, set only by clicking.
  *
- * On close it keeps the reader oriented: if they had scrolled past the
- * description, the heading is brought back to just below the sticky header. The
- * heading's position in the document does not move as the block shrinks (only
- * content below it does), so one instant scroll lands it correctly.
+ * Motion (same speed as the fold-outs: --ui-dur, CSS `ease`; reduced motion is
+ * instant). Only the part the reader can see moves, so long texts cost the same
+ * as short ones:
+ * - Open: the block unrolls from the clamp down to the window's bottom edge, the
+ *   fade riding the edge; the rest, off screen, is released 350 ms later.
+ * - Close: the page stays tall while the button glides from where the reader
+ *   clicked to its place under the heading and the text slides into view; the
+ *   part that was off screen is cut before the motion starts.
+ * Height and scroll run in one rAF loop so they never drift apart (a smooth
+ * scroll would be cancelled by the shrinking page). The clamp's fade mask stays
+ * on while the block moves: it keeps the text on its own layer, so the page
+ * around it is not repainted every frame (desktop stutter otherwise).
  *
  * The read-more / read-less labels come from data-label-more / data-label-less
- * on the button so no locale strings live in this file.
+ * on the button (written into its <span>) so no locale strings live in this file.
  */
 // Show the button only if expanding would reveal at least this much more,
 // relative to the clamped height (scales with whichever clamp is in effect).
 const REVEAL_THRESHOLD = 0.5;
+
+// CSS `ease` = cubic-bezier(0.25, 0.1, 0.25, 1), solved for y(x).
+const bezier = (x1, y1, x2, y2) => (x) => {
+  const at = (t, a, b) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
+  let t = x;
+  for (let i = 0; i < 8; i++) {
+    const err = at(t, x1, x2) - x;
+    const slope = 3 * x1 * (1 - t) ** 2 + 6 * (x2 - x1) * t * (1 - t) + 3 * (1 - x2) * t * t;
+    if (Math.abs(err) < 1e-4 || !slope) break;
+    t -= err / slope;
+  }
+  return at(Math.min(1, Math.max(0, t)), y1, y2);
+};
+const ease = bezier(0.25, 0.1, 0.25, 1);
+
+const tween = (ms, step) =>
+  new Promise((done) => {
+    const start = performance.now();
+    const frame = (now) => {
+      const p = Math.min(1, (now - start) / ms);
+      step(ease(p));
+      if (p < 1) requestAnimationFrame(frame);
+      else done();
+    };
+    requestAnimationFrame(frame);
+  });
 
 class ProductDescriptionToggle extends HTMLElement {
   constructor() {
@@ -40,13 +73,9 @@ class ProductDescriptionToggle extends HTMLElement {
   connectedCallback() {
     if (!this.content) this.setup();
     if (!this.content || !this.button) return;
-
     this.button.addEventListener('click', this.onClick);
     if (this.userToggled) return;
-
     this.fitCheck();
-    // A clamped box keeps its size when the text inside it changes (font swap,
-    // images), so watch the children as well as the box itself.
     this.resizeObserver = new ResizeObserver(this.scheduleFitCheck);
     for (const el of [this.content, ...this.content.children]) this.resizeObserver.observe(el);
     if (document.fonts) document.fonts.ready.then(this.scheduleFitCheck);
@@ -60,10 +89,10 @@ class ProductDescriptionToggle extends HTMLElement {
       this.querySelector('.js-collapse-content');
     this.button = this.querySelector('.product__description-toggle') || this.querySelector('.js-collapse-toggle');
     if (!this.content || !this.button) return;
-    // Progressive enhancement: the collection clamp only exists with this class.
     this.content.classList.add('is-collapsible');
-    this.labelMore = this.button.dataset.labelMore || this.button.textContent.trim();
-    this.labelLess = this.button.dataset.labelLess || this.button.textContent.trim();
+    this.label = this.button.querySelector('span') || this.button;
+    this.labelMore = this.button.dataset.labelMore || this.label.textContent.trim();
+    this.labelLess = this.button.dataset.labelLess || this.label.textContent.trim();
   }
 
   disconnectedCallback() {
@@ -79,33 +108,28 @@ class ProductDescriptionToggle extends HTMLElement {
     window.removeEventListener('load', this.scheduleFitCheck);
   }
 
-  // Heading sits just before the element; prefer it as the scroll target so the
-  // description heading is visible after a collapse. Falls back to the element.
   get scrollAnchor() {
     const prev = this.previousElementSibling;
     if (prev && prev.tagName === 'H2') return prev;
     return this;
   }
 
-  // Distance from the viewport top the anchor should clear on a collapse. Read
-  // from the anchor's own scroll-margin-top so CSS stays the single source.
   get anchorOffset() {
     const parsed = parseFloat(getComputedStyle(this.scrollAnchor).scrollMarginTop);
     return Number.isFinite(parsed) ? parsed : 160;
   }
 
-  // Decide "fits" against the clamp. Measures with the clamp on and sets the
-  // final state in the same task, so nothing paints in between and an unchanged
-  // decision leaves every size as it was (no ResizeObserver loop). Skipped while
-  // hidden (the below-990px copy of the wide card): sizes would all be 0.
-  // Before window load, a short text with images still loading stays clamped and
-  // unmeasured: un-clamping now could jump back once the images arrive.
+  get duration() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
+    const value = getComputedStyle(this).getPropertyValue('--ui-dur').trim();
+    const ms = value.endsWith('ms') ? parseFloat(value) : parseFloat(value) * 1000;
+    return Number.isFinite(ms) ? ms : 200;
+  }
+
   fitCheck() {
     if (this.userToggled || !this.content.offsetParent) return;
     const loaded = document.readyState === 'complete';
     const content = this.content;
-    // Measure against the clamp; only flip the class when un-clamped, so a long
-    // clamped text costs one read, not a class flip + forced re-layout.
     const wasFit = content.classList.contains('is-expanded');
     if (wasFit) content.classList.remove('is-expanded');
     const fits = content.scrollHeight <= content.clientHeight * (1 + REVEAL_THRESHOLD);
@@ -113,45 +137,118 @@ class ProductDescriptionToggle extends HTMLElement {
       content.classList.toggle('is-expanded', wasFit);
       return;
     }
-
     content.classList.toggle('is-expanded', fits);
     this.button.hidden = fits;
     this.setState(fits);
     this.dataset.measured = 'true';
   }
 
-  toggle() {
+  async toggle() {
+    if (this.moving) return;
     this.userToggled = true;
     this.stopWatching();
-    if (this.button.getAttribute('aria-expanded') === 'true') {
-      this.collapse();
-    } else {
-      this.expand();
+    clearTimeout(this.releaseTimer);
+    this.moving = true;
+    try {
+      if (this.button.getAttribute('aria-expanded') === 'true') await this.collapse();
+      else await this.expand();
+    } finally {
+      this.moving = false;
     }
   }
 
   setState(expanded) {
     this.button.setAttribute('aria-expanded', String(expanded));
-    this.button.textContent = expanded ? this.labelLess : this.labelMore;
+    this.label.textContent = expanded ? this.labelLess : this.labelMore;
   }
 
-  expand() {
-    this.content.classList.add('is-expanded');
+  clearMotion() {
+    const style = this.content.style;
+    style.maxHeight = style.opacity = style.maskSize = style.webkitMaskSize = style.maskRepeat = style.webkitMaskRepeat = '';
+  }
+
+  // Unroll only as far as the reader can see. While it moves, the clamp's own
+  // fade mask stays on (it keeps the text on its own layer, so the page around
+  // it is not repainted every frame); the class flips once the reader is idle.
+  async expand() {
+    const content = this.content;
+    const ms = this.duration;
+    const from = (this.clampHeight = content.clientHeight);
+    const full = content.scrollHeight; // read while clamped: no extra layout
+    const to = Math.min(full, Math.max(from, innerHeight - content.getBoundingClientRect().top));
     this.setState(true);
+    if (!ms || to - from < 8) {
+      content.classList.add('is-expanded');
+      return;
+    }
+    // When the whole text fits, the fade dissolves by growing the mask past
+    // the bottom edge.
+    const fade = to >= full - 1 ? parseFloat(getComputedStyle(content).getPropertyValue('--fade')) || 40 : 0;
+    content.style.maxHeight = `${from}px`;
+    if (fade) content.style.maskRepeat = content.style.webkitMaskRepeat = 'no-repeat';
+    await tween(ms, (p) => {
+      content.style.maxHeight = `${from + (to - from) * p}px`;
+      if (fade) content.style.maskSize = content.style.webkitMaskSize = `100% calc(100% + ${fade * p}px)`;
+    });
+    this.releaseTimer = setTimeout(() => {
+      content.classList.add('is-expanded');
+      this.clearMotion();
+    }, 350);
   }
 
-  // Bring the description heading to just below the sticky header, but only if
-  // the reader had scrolled past it. The anchor's document position is unchanged
-  // by the collapse, so `top - offset` is the exact scroll delta needed.
+  // Bring the heading back under the sticky header if the reader scrolled past
+  // it (reduced motion). The heading's document position does not move as the
+  // block shrinks, so `top - offset` is the exact scroll delta.
   reorient() {
     const top = this.scrollAnchor.getBoundingClientRect().top;
     if (top < this.anchorOffset) window.scrollBy(0, top - this.anchorOffset);
   }
 
-  collapse() {
-    this.content.classList.remove('is-expanded');
+  async collapse() {
+    const content = this.content;
+    const ms = this.duration;
+    const clamp = this.clampHeight || content.clientHeight;
+    const done = () => {
+      content.classList.remove('is-expanded');
+      this.clearMotion();
+    };
     this.setState(false);
-    this.reorient();
+    if (!ms) {
+      done();
+      this.reorient();
+      return;
+    }
+
+    // Geometry in document coordinates. The heading does not move while the
+    // block below it shrinks, so the final scroll is known up front.
+    const startY = scrollY;
+    const box = content.getBoundingClientRect();
+    const headingTop = this.scrollAnchor.getBoundingClientRect().top;
+    const endY = headingTop < this.anchorOffset ? startY + headingTop - this.anchorOffset : startY;
+    const buttonTop = this.button.getBoundingClientRect().top;
+    const buttonGap = buttonTop - box.bottom; // content bottom -> button
+    const contentDocTop = box.top + startY;
+
+    // Start: cut the text so the button keeps its spot on screen, at most
+    // ~0.6 window above the clamp, with the scroll set to match; a short fade
+    // softens the change of view. Then height and scroll move together.
+    let fromHeight = Math.min(box.height, clamp + innerHeight * 0.6);
+    let fromY = contentDocTop + fromHeight + buttonGap - buttonTop;
+    if (fromY < endY) {
+      fromY = endY;
+      fromHeight = Math.max(clamp, buttonTop - buttonGap + fromY - contentDocTop);
+    }
+    const viewChanged = Math.abs(fromY - startY) > 2;
+    done(); // the clamp's fade comes back now
+    content.style.maxHeight = `${fromHeight}px`;
+    if (viewChanged) window.scrollTo(0, fromY);
+    const scrolls = Math.abs(endY - fromY) > 1;
+    await tween(ms, (p) => {
+      content.style.maxHeight = `${fromHeight + (clamp - fromHeight) * p}px`;
+      if (scrolls) window.scrollTo(0, fromY + (endY - fromY) * p);
+      if (viewChanged) content.style.opacity = String(0.55 + 0.45 * p);
+    });
+    done();
   }
 }
 
