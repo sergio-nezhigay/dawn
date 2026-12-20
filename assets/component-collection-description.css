@@ -36,11 +36,12 @@
 
 .collection-description__body {
   overflow: hidden;
+  --fade: 25px; /* fade height: used by this rule's mask and read (px) by product-description-toggle.js */
 }
 
 .collection-description__body.is-collapsible:not(.is-expanded) {
-  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0) calc(100% - 2.5rem), transparent);
-  mask-image: linear-gradient(to bottom, rgb(0 0 0) calc(100% - 2.5rem), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0) calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(to bottom, rgb(0 0 0) calc(100% - var(--fade)), transparent);
 }
 
 .collection-description__toggle {

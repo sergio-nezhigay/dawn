@@ -4770,8 +4770,9 @@ product-description-toggle:not([data-measured]) :is(.product__description-toggle
 .product__description-content {
   overflow: hidden;
   max-height: 32rem;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 4rem), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 4rem), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
+  --fade: 40px; /* fade height: used by this rule's mask and read (px) by product-description-toggle.js */
 }
 
 .product__description-content.is-expanded {
@@ -4901,26 +4902,7 @@ product-description-toggle:not([data-measured]) :is(.product__description-toggle
 }
 
 .product__description-toggle {
-  background: none;
-  border: none;
-  padding: 0;
   margin-top: 0.8rem;
-  font-weight: 700;
-  color: var(--ui-blue);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  cursor: pointer;
-  text-transform: inherit;
-  font-family: inherit;
-  font-size: 1.6rem;
-  display: inline-flex;
-  align-items: center;
-  transition: color 200ms ease-out;
-}
-
-.product__description-toggle:hover {
-  text-decoration: none;
-  color: #005bb5;
 }
 
 .card-walmart {
@@ -5933,7 +5915,8 @@ input {
 /* Fold-outs (<details>): one look for the product FAQ, sidebar filters and the order comment.
    .pd-faq is listed by name because it lives in product description HTML, not in the theme;
    that is also why the chevron is a CSS ::after and not the icon-caret SVG. */
-:is(.fold, .pd-faq) > summary {
+:is(.fold, .pd-faq) > summary,
+:is(.product__description-toggle, .js-collapse-toggle) {
   display: flex;
   align-items: center;
   min-height: 4.4rem;
@@ -5944,7 +5927,8 @@ input {
   color: var(--ui-navy);
 }
 
-:is(.fold, .pd-faq) > summary::after {
+:is(.fold, .pd-faq) > summary::after,
+:is(.product__description-toggle, .js-collapse-toggle)::after {
   content: '';
   position: absolute;
   right: 0.6rem;
@@ -5956,39 +5940,60 @@ input {
   transform: translateY(-70%) rotate(45deg);
 }
 
-:is(.fold, .pd-faq)[open] > summary::after {
+:is(.fold, .pd-faq)[open] > summary::after,
+:is(.product__description-toggle, .js-collapse-toggle)[aria-expanded='true']::after {
   transform: translateY(-30%) rotate(-135deg);
 }
 
-:is(.fold, .pd-faq) > summary:hover {
+:is(.fold, .pd-faq) > summary:hover,
+:is(.product__description-toggle, .js-collapse-toggle):hover {
   color: var(--ui-blue-deep);
 }
 
-:is(.fold, .pd-faq) > summary:focus-visible {
+:is(.fold, .pd-faq) > summary:focus-visible,
+:is(.product__description-toggle, .js-collapse-toggle):focus-visible {
   outline: 0.2rem solid var(--ui-ring);
   outline-offset: 0.2rem;
   box-shadow: none;
 }
 
-/* Inline variant: a blue link with the chevron right after the words. */
-.fold--inline > summary {
+/* Inline variant: a blue link with the chevron right after the words. The description
+   read-more buttons share it; the words sit in a <span> so only they are underlined. */
+.fold--inline > summary,
+:is(.product__description-toggle, .js-collapse-toggle) {
   display: inline-flex;
   padding: 0 2rem 0 0;
   color: var(--ui-blue);
 }
 
-.fold--inline > summary::after {
+/* Button resets on top of Dawn's .link (same specificity, this rule comes later). */
+:is(.product__description-toggle, .js-collapse-toggle) {
+  position: relative;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-style: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.fold--inline > summary::after,
+:is(.product__description-toggle, .js-collapse-toggle)::after {
   right: 0.2rem;
 }
 
-.fold--inline > summary > span {
+.fold--inline > summary > span,
+:is(.product__description-toggle, .js-collapse-toggle) > span {
   text-decoration: underline;
   text-underline-offset: 0.3rem;
 }
 
 /* Smooth opening where the browser supports it (others open instantly). */
 @media (prefers-reduced-motion: no-preference) {
-  :is(.fold, .pd-faq) > summary::after {
+  :is(.fold, .pd-faq) > summary::after,
+  :is(.product__description-toggle, .js-collapse-toggle)::after {
     transition: transform var(--ui-dur) var(--ui-ease);
   }
 

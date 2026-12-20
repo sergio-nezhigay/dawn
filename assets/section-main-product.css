@@ -122,8 +122,9 @@ product-info {
 .product__wide-description-body {
   max-height: max(32rem, calc(100vh - 32rem));
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 6rem), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 6rem), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
+  --fade: 60px; /* fade height: used by this rule's mask and read (px) by product-description-toggle.js */
 }
 
 .product__wide-description-body.is-expanded {
