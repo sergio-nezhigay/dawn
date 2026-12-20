@@ -298,8 +298,7 @@ main:has(.mobile-facets__disclosure.menu-opening) {
   color: rgb(var(--color-foreground));
 }
 
-.facets__disclosure[open] .facets__display,
-.facets__disclosure-vertical[open] .facets__display-vertical {
+.facets__disclosure[open] .facets__display {
   animation: animateMenuOpen var(--duration-default) ease;
 }
 

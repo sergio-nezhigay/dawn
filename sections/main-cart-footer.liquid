@@ -117,7 +117,7 @@
         {% render 'cart-reassurance' %}
 
         {%- if settings.show_cart_note -%}
-          <details class="cart__note-toggle fold fold--inline fold--animate"{% if cart.note != blank %} open{% endif %}>
+          <details class="cart__note-toggle fold fold--inline"{% if cart.note != blank %} open{% endif %}>
             <summary>
               <span>{{ 'sections.cart.note' | t }}</span>
             </summary>

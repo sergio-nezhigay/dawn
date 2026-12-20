@@ -5992,18 +5992,18 @@ input {
     transition: transform var(--ui-dur) var(--ui-ease);
   }
 
-  :is(.fold--animate, .pd-faq) {
+  :is(.fold, .pd-faq) {
     interpolate-size: allow-keywords;
   }
 
-  :is(.fold--animate, .pd-faq)::details-content {
+  :is(.fold, .pd-faq)::details-content {
     block-size: 0;
     overflow: clip;
     overflow-clip-margin: 0.4rem; /* keep focus rings of the textarea and links visible */
     transition: block-size var(--ui-dur) var(--ui-ease), content-visibility var(--ui-dur) allow-discrete;
   }
 
-  :is(.fold--animate, .pd-faq)[open]::details-content {
+  :is(.fold, .pd-faq)[open]::details-content {
     block-size: auto;
   }
 }
