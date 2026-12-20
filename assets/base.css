@@ -5929,3 +5929,81 @@ input {
   }
 }
 
+
+/* Fold-outs (<details>): one look for the product FAQ, sidebar filters and the order comment.
+   .pd-faq is listed by name because it lives in product description HTML, not in the theme;
+   that is also why the chevron is a CSS ::after and not the icon-caret SVG. */
+:is(.fold, .pd-faq) > summary {
+  display: flex;
+  align-items: center;
+  min-height: 4.4rem;
+  padding: 1rem 2.8rem 1rem 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ui-navy);
+}
+
+:is(.fold, .pd-faq) > summary::after {
+  content: '';
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: solid var(--ui-blue);
+  border-width: 0 0.2rem 0.2rem 0;
+  transform: translateY(-70%) rotate(45deg);
+}
+
+:is(.fold, .pd-faq)[open] > summary::after {
+  transform: translateY(-30%) rotate(-135deg);
+}
+
+:is(.fold, .pd-faq) > summary:hover {
+  color: var(--ui-blue-deep);
+}
+
+:is(.fold, .pd-faq) > summary:focus-visible {
+  outline: 0.2rem solid var(--ui-ring);
+  outline-offset: 0.2rem;
+  box-shadow: none;
+}
+
+/* Inline variant: a blue link with the chevron right after the words. */
+.fold--inline > summary {
+  display: inline-flex;
+  padding: 0 2rem 0 0;
+  color: var(--ui-blue);
+}
+
+.fold--inline > summary::after {
+  right: 0.2rem;
+}
+
+.fold--inline > summary > span {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+/* Smooth opening where the browser supports it (others open instantly). */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.fold, .pd-faq) > summary::after {
+    transition: transform var(--ui-dur) var(--ui-ease);
+  }
+
+  :is(.fold--animate, .pd-faq) {
+    interpolate-size: allow-keywords;
+  }
+
+  :is(.fold--animate, .pd-faq)::details-content {
+    block-size: 0;
+    overflow: clip;
+    overflow-clip-margin: 0.4rem; /* keep focus rings of the textarea and links visible */
+    transition: block-size var(--ui-dur) var(--ui-ease), content-visibility var(--ui-dur) allow-discrete;
+  }
+
+  :is(.fold--animate, .pd-faq)[open]::details-content {
+    block-size: auto;
+  }
+}
