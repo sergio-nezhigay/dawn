@@ -298,8 +298,7 @@ main:has(.mobile-facets__disclosure.menu-opening) {
   color: rgb(var(--color-foreground));
 }
 
-.facets__disclosure[open] .facets__display,
-.facets__disclosure-vertical[open] .facets__display-vertical {
+.facets__disclosure[open] .facets__display {
   animation: animateMenuOpen var(--duration-default) ease;
 }
 
@@ -1578,9 +1577,7 @@ input.mobile-facets__checkbox {
   }
 
   .facets-vertical .facets__summary {
-    padding-top: 1.5rem;
     margin-bottom: 0;
-    padding-bottom: 1.5rem;
   }
 
   .facets__heading--vertical {
@@ -1652,10 +1649,6 @@ input.mobile-facets__checkbox {
   .facets-vertical .active-facets {
     margin: 0;
     align-items: flex-start;
-  }
-
-  .facets__disclosure-vertical[open] .facets__summary .icon-caret {
-    transform: rotate(180deg);
   }
 
   .facets-container-drawer {

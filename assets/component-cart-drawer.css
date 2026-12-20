@@ -136,18 +136,6 @@ cart-drawer-items.is-empty + .drawer__footer {
   padding-bottom: 1.5rem;
 }
 
-.drawer__footer summary {
-  display: flex;
-  position: relative;
-  line-height: 1;
-  padding: 1.5rem 2.8rem 1.5rem 0;
-}
-
-.drawer__footer summary:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.3rem;
-}
-
 .drawer__footer > details + .cart-drawer__footer {
   padding-top: 1.5rem;
 }
@@ -350,10 +338,6 @@ cart-drawer-items {
 
 .cart-drawer .product-option dd {
   word-break: break-word;
-}
-
-.cart-drawer details[open] > summary .icon-caret {
-  transform: rotate(180deg);
 }
 
 .cart-drawer .cart__checkout-button {

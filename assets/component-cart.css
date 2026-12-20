@@ -275,42 +275,6 @@ cart-items {
   text-align: left;
 }
 
-.cart__note-summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 4.4rem;
-  cursor: pointer;
-  list-style: none;
-  font-size: 1.4rem;
-  color: var(--ui-blue);
-  text-decoration: none;
-}
-
-/* Underline only the words, not the +/− sign. */
-.cart__note-summary-text {
-  text-decoration: underline;
-  text-underline-offset: 0.3rem;
-}
-
-.cart__note-summary::-webkit-details-marker {
-  display: none;
-}
-
-.cart__note-summary::before {
-  content: '+';
-  display: inline-block;
-  width: 1.2rem;
-  font-size: 2rem;
-  font-weight: 400;
-  line-height: 1;
-  text-align: center;
-}
-
-.cart__note-toggle[open] .cart__note-summary::before {
-  content: '−';
-}
-
 /* Plain bordered box: drop Dawn's .field outline pseudo-elements and the old absolute-label offsets. */
 .cart__note-toggle .cart__note {
   position: relative;

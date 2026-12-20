@@ -117,9 +117,9 @@
         {% render 'cart-reassurance' %}
 
         {%- if settings.show_cart_note -%}
-          <details class="cart__note-toggle"{% if cart.note != blank %} open{% endif %}>
-            <summary class="cart__note-summary">
-              <span class="cart__note-summary-text">{{ 'sections.cart.note' | t }}</span>
+          <details class="cart__note-toggle fold fold--inline"{% if cart.note != blank %} open{% endif %}>
+            <summary>
+              <span>{{ 'sections.cart.note' | t }}</span>
             </summary>
             <cart-note class="cart__note field">
               <label class="visually-hidden" for="Cart-note">{{ 'sections.cart.note' | t }}</label>
