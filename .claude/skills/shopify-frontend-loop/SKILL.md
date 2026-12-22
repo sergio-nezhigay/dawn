@@ -10,21 +10,19 @@ verified end-to-end, then stop. Do not chain into the next task on your own — 
 for the user's next prompt. (Contrast with `/loop`, which self-paces across many turns
 unattended; this skill is the manual, human-in-the-loop pattern instead.)
 
-This is the Shopify-theme fork of the generic `frontend-loop` skill. The turn discipline is
-identical; only the "how do I get a real render to check" step differs, because Liquid is
-server-rendered by Shopify, not served from static files.
+Each check needs a real render from `shopify theme dev`, because Liquid is server-rendered by
+Shopify, not served from static files.
 
 ## Per-turn procedure
 
-1. **Identify acceptance criteria** for this turn — from `LESSON-TASKS.md`/`TASKS.md` if the
-   project has one, otherwise from the user's prompt. If the criteria aren't concrete and
+1. **Identify acceptance criteria** for this turn — from the user's prompt or the active plan. If the criteria aren't concrete and
    observable (e.g. "make it nicer" instead of "clicking X shows Y"), ask for one concrete
    example before writing code.
 2. **Implement the smallest change** that satisfies the criteria — a section, snippet, asset
    CSS/JS file, or schema tweak. Don't fix unrelated bugs or refactor adjacent code — that's a
-   different turn. Load `shopify-plugin:shopify-liquid` for Liquid syntax/schema questions rather
-   than guessing; don't duplicate that knowledge here. Two hard rules from this repo's
-   `CLAUDE.md` that are easy to break mid-edit: never hardcode a section ID (use
+   different turn. Load `shopify-plugin:shopify` for Liquid syntax/schema questions rather
+   than guessing; don't duplicate that knowledge here. Two hard rules that
+   are easy to break mid-edit: never hardcode a section ID (use
    `{{ section.id }}`), and never leave two `{% schema %}` tags in one file.
 3. **Start (or reuse) the dev server.** `claude-in-chrome` refuses `file://` URLs, and Liquid
    can't be served as a static file anyway — it needs real server-side rendering. Check first

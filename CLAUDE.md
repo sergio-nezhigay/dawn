@@ -13,4 +13,4 @@ Customized Shopify Dawn theme for informatica.com.ua. Deploy flow, CI checks and
 - **Never hardcode section IDs.** Use `{{ section.id }}` (e.g. `#shopify-section-{{ section.id }}`); hardcoded IDs break when a section is duplicated or moved.
 
 ## Store data
-For live store data (products, orders, settings), use the `shopify-plugin` skills: `shopify-admin` to build the GraphQL, `shopify-use-shopify-cli` to run it.
+For live store data (products, orders, settings), use the `shopify-plugin:shopify` skill to build the GraphQL and run it with the Shopify CLI.
