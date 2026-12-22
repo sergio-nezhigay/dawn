@@ -97,3 +97,16 @@
 .collection__view-all a:not(.link) {
   margin-top: 1rem;
 }
+
+/* In-stock-first sorting (assets/collection-stock-first.js): hide the server's mixed order while the cards are
+   swapped, and show it anyway after a few seconds if the script never finishes */
+.collection[data-stock-first='pending'] #product-grid {
+  visibility: hidden;
+  animation: stock-first-reveal 0s linear 5s forwards;
+}
+
+@keyframes stock-first-reveal {
+  to {
+    visibility: visible;
+  }
+}

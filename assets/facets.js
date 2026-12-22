@@ -65,24 +65,28 @@ class FacetFiltersForm extends HTMLElement {
         const html = responseText;
         FacetFiltersForm.filterData = [...FacetFiltersForm.filterData, { html, url }];
         FacetFiltersForm.renderFilters(html, event);
-        FacetFiltersForm.renderProductGridContainer(html);
+        FacetFiltersForm.renderProductGridContainer(html, url);
         FacetFiltersForm.renderProductCount(html);
         if (typeof initializeScrollAnimationTrigger === 'function') initializeScrollAnimationTrigger(html.innerHTML);
       });
   }
 
   static renderSectionFromCache(filterDataUrl, event) {
-    const html = FacetFiltersForm.filterData.find(filterDataUrl).html;
+    const cached = FacetFiltersForm.filterData.find(filterDataUrl);
+    const html = cached.html;
     FacetFiltersForm.renderFilters(html, event);
-    FacetFiltersForm.renderProductGridContainer(html);
+    FacetFiltersForm.renderProductGridContainer(html, cached.url);
     FacetFiltersForm.renderProductCount(html);
     if (typeof initializeScrollAnimationTrigger === 'function') initializeScrollAnimationTrigger(html.innerHTML);
   }
 
-  static renderProductGridContainer(html) {
+  static renderProductGridContainer(html, url) {
     document.getElementById('ProductGridContainer').innerHTML = new DOMParser()
       .parseFromString(html, 'text/html')
       .getElementById('ProductGridContainer').innerHTML;
+
+    // Sorted collections: in-stock products first (assets/collection-stock-first.js)
+    if (url && window.StockFirst) window.StockFirst.apply(document.getElementById('ProductGridContainer'), url);
 
     document
       .getElementById('ProductGridContainer')

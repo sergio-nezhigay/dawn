@@ -36,6 +36,8 @@ if (!customElements.get('load-more-products')) {
           const response = await fetch(url);
           if (!response.ok) throw new Error(response.status);
           const html = new DOMParser().parseFromString(await response.text(), 'text/html');
+          // Sorted collections: put the fetched page's cards in "in stock, then sold out" order first
+          if (window.StockFirst) await window.StockFirst.apply(html, url.toString());
 
           const seen = new Set(Array.from(grid.children, loadMoreCardKey).filter(Boolean));
           const items = Array.from(html.querySelectorAll('#product-grid > li')).filter((item) => {
@@ -107,7 +109,11 @@ if (!customElements.get('load-more-products')) {
       sessionStorage.removeItem(LOAD_MORE_RETURN_KEY);
     } catch (error) {}
     if (!saved || !saved.key || saved.path !== window.location.pathname + window.location.search) return;
-    const card = document.querySelector(`#product-grid .product-card[data-handle="${CSS.escape(saved.key)}"]`);
-    if (card) requestAnimationFrame(() => card.closest('li').scrollIntoView({ block: 'center' }));
+    // Sorted collections reorder the first page's cards after load (assets/collection-stock-first.js)
+    const cardsReady = (window.StockFirst && window.StockFirst.ready) || Promise.resolve();
+    cardsReady.then(() => {
+      const card = document.querySelector(`#product-grid .product-card[data-handle="${CSS.escape(saved.key)}"]`);
+      if (card) requestAnimationFrame(() => card.closest('li').scrollIntoView({ block: 'center' }));
+    });
   });
 }

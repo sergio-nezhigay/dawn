@@ -77,6 +77,38 @@
 
 <div class="section-{{ section.id }}-padding gradient">
   {%- paginate collection.products by section.settings.products_per_page -%}
+    {%- liquid
+      comment
+        In-stock first for sorted lists (assets/collection-stock-first.js): with a sort other than the collection's
+        default and no Availability filter chosen, the grid is marked so the script reorders it as "in stock, then
+        sold out". Needs the Availability filter (filter.v.availability) on in Search & Discovery; it stays off when
+        either group is empty or a product counts in both (variants in and out of stock).
+      endcomment
+      assign stock_first = false
+      assign stock_first_in = 0
+      assign stock_first_sort = collection.sort_by
+      if section.settings.stock_first and stock_first_sort != blank and stock_first_sort != collection.default_sort_by and stock_first_sort != 'manual'
+        for filter in collection.filters
+          if filter.param_name == 'filter.v.availability'
+            if filter.active_values.size == 0
+              assign stock_first_out = 0
+              for value in filter.values
+                if value.value == '1'
+                  assign stock_first_in = value.count
+                elsif value.value == '0'
+                  assign stock_first_out = value.count
+                endif
+              endfor
+              assign stock_first_total = stock_first_in | plus: stock_first_out
+              if stock_first_in > 0 and stock_first_out > 0 and stock_first_total == collection.products_count
+                assign stock_first = true
+              endif
+            endif
+            break
+          endif
+        endfor
+      endif
+    -%}
     {% comment %} Product count is the first tabbable element when filter type is vertical {% endcomment %}
     {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
       <facet-filters-form class="facets facets-vertical-sort page-width small-hide medium-hide">
@@ -145,6 +177,7 @@
       {{ 'component-facets.css' | asset_url | stylesheet_tag }}
       <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
       <script src="{{ 'collection-load-more.js' | asset_url }}" defer="defer"></script>
+      <script src="{{ 'collection-stock-first.js' | asset_url }}" defer="defer"></script>
       {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
         <aside
           aria-labelledby="verticalTitle"
@@ -199,7 +232,19 @@
         {%- else -%}
           <div
             class="collection{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+            {% if stock_first %}
+              data-stock-first
+              data-sf-in="{{ stock_first_in }}"
+              data-sf-page="{{ paginate.current_page }}"
+              data-sf-size="{{ paginate.page_size }}"
+            {% endif %}
           >
+            {%- if stock_first -%}
+              {%- comment -%} Hides the mixed order before first paint; without JS the plain sorted list shows {%- endcomment -%}
+              <script>
+                document.currentScript.parentElement.setAttribute('data-stock-first', 'pending');
+              </script>
+            {%- endif -%}
             <div class="loading-overlay gradient"></div>
             {%- comment -%}
               "Show 36 more" (assets/collection-load-more.js): the next page is appended below, earlier pages are
@@ -535,6 +580,13 @@
       "id": "enable_sorting",
       "default": true,
       "label": "t:sections.main-collection-product-grid.settings.enable_sorting.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "stock_first",
+      "default": true,
+      "label": "Sorted lists: in-stock products first",
+      "info": "When a shopper picks a sort other than the collection's default (e.g. price), sold-out products follow all in-stock ones. Needs the Availability filter turned on in Search & Discovery"
     },
     {
       "type": "header",
