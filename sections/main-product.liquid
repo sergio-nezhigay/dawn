@@ -435,6 +435,11 @@
                   class="product-variant-id"
                   data-product-form-id="{{ sidebar_form_id }}"
                 >
+                <input
+                  type="hidden"
+                  name="properties[_d]"
+                  value="{{ product.selected_or_first_available_variant.metafields.custom.delta | default: '' | escape }}"
+                >
                 <button
                   id="ProductSubmitButton-{{ section.id }}-sidebar"
                   type="submit"
