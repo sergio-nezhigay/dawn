@@ -274,6 +274,16 @@ Sorted by impact ÷ effort. Every item is ≤ 2 hours.
 
 ## Regression watch
 
+**Check for robot days first.** Shopify's speed report counts robots that run a full browser.
+Nov 10–27 and Dec 8–10 2026 desktop LCP spikes (up to 16.5 s) were robot waves (foreign
+desktop sessions 10–200× normal, 0 % conversion, mostly unseen by GA4); phone LCP stayed flat,
+and a Nov 18 theme vs live test showed no render or load difference. Before reading a spike as
+a regression, run:
+
+```bash
+node docs/perf/field-check.js 45 --probe   # daily table, [!] ROBOT DAY markers, live render probe
+```
+
 Now populated from 13 weeks of field data (`baseline.json.field.weekly_inp_history_mobile`).
 
 **What has actually moved:** only INP. LCP p75 sat in a stable 1440–1830 ms band on
