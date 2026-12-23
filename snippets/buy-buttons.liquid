@@ -92,6 +92,17 @@
         >
       {%- endform -%}
     </product-form>
+    {%- comment -%}
+      On phones the chat app's round button covers the corner of this button, so it stays hidden until this button has
+      moved up past it (section-main-product.css). The huge top margin counts "scrolled above the screen" as passed, and
+      the bottom one is the strip the chat button occupies. Without JS the chat button simply stays visible.
+    {%- endcomment -%}
+    <script>
+      new IntersectionObserver(
+        ([entry]) => document.body.classList.toggle('buy-button-not-passed', entry.intersectionRatio < 1),
+        { rootMargin: '99999px 0px -80px 0px', threshold: 1 }
+      ).observe(document.getElementById('ProductSubmitButton-{{ section_id }}'));
+    </script>
   {%- else -%}
     <div class="product-form">
       <div class="product-form__buttons form">
