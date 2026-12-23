@@ -1186,7 +1186,10 @@
         "collapse_component_information": {
           "few": "Hide units (%{count})",
           "many": "Hide units (%{count})"
-        }
+        },
+        "free_shipping_discount_label": "At the carrier's rates",
+        "free_total_label": "At the carrier's rates",
+        "free_shipping_total_label": "At the carrier's rates"
       },
       "shipping": {
         "subscription_delivery_description": {
@@ -1296,7 +1299,9 @@
         "split_shipping_arrives_in_shipments": {
           "few": "Will arrive in %{count} shipments",
           "many": "Will arrive in %{count} shipments"
-        }
+        },
+        "free_rate_label": "At the carrier's rates",
+        "split_shipping_option_free": "At the carrier's rates"
       },
       "local_pickup": {
         "all_stores_far_away": {
@@ -1665,6 +1670,12 @@
           "few": "First shipments: {{options}}",
           "many": "First shipments: {{options}}"
         }
+      },
+      "delivery_options": {
+        "free_total_label": "At the carrier's rates"
+      },
+      "payment_summary": {
+        "free_label": "At the carrier's rates"
       }
     },
     "errors": {
