@@ -197,7 +197,7 @@ class FacetFiltersForm extends HTMLElement {
   }
 
   static renderAdditionalElements(html) {
-    const mobileElementSelectors = ['.mobile-facets__open', '.mobile-facets__count', '.sorting'];
+    const mobileElementSelectors = ['.mobile-facets__open', '.mobile-facets__count', '.sorting', '.quick-filters'];
 
     mobileElementSelectors.forEach((selector) => {
       if (!html.querySelector(selector)) return;

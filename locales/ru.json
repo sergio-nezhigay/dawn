@@ -630,6 +630,11 @@
       "view_all": "Смотреть все",
       "view_all_mobile": "Смотреть все хиты"
     },
+    "quick_filters": {
+      "additional_properties_label": "Для чего память?",
+      "additional_properties_order_html": "Для ноутбука,Для компьютера",
+      "frequency_label": "Какая частота?"
+    },
     "charger_finder": {
       "brands_label": "Для какого ноутбука?",
       "more_filters": "Ещё фильтры:",

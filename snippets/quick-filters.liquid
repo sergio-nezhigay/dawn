@@ -1,0 +1,100 @@
+{%- doc -%}
+  One row of filter buttons above a collection's products (memory pages), with the look of the charger page's brand
+  buttons (assets/section-charger-finder.css). A button replaces the choice in its own group and keeps the other
+  filters; "All" clears every filter, as on the charger page. <facet-remove> turns taps into AJAX (assets/facets.js),
+  which also refreshes the ul.quick-filters after any filter change. Renders nothing for collections not listed.
+  Filter values come HTML-escaped (an apostrophe is &#39;), so it is put back before url_encode.
+
+  @param {string} entries - Comma-separated handle:key pairs; key = specifications metafield key, "a+b" = two groups
+{%- enddoc -%}
+{%- liquid
+  assign entry_list = entries | split: ','
+  for entry in entry_list
+    assign entry_parts = entry | split: ':'
+    assign entry_handle = entry_parts.first | strip
+    if entry_handle == collection.handle
+      assign keys = entry_parts.last | strip | split: '+'
+      break
+    endif
+  endfor
+  assign any_active = false
+  assign shown = 0
+-%}
+{%- capture groups -%}
+  {%- for key in keys -%}
+    {%- assign param = 'filter.p.m.specifications.' | append: key -%}
+    {%- for filter in collection.filters -%}
+      {%- if filter.param_name != param -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        if filter.active_values.size > 0
+          assign any_active = true
+        endif
+        assign base_url = filter.url_to_remove
+        if base_url contains '?'
+          assign base_url = base_url | append: '&'
+        else
+          assign base_url = base_url | append: '?'
+        endif
+        comment
+          Main choices first; values not named here are left to the filter panel. Speeds: fastest first
+        endcomment
+        case key
+          when 'additional_properties'
+            assign names = 'sections.quick_filters.additional_properties_order_html' | t | split: ','
+          when 'type'
+            assign names = 'DDR4,DDR3,DDR3L,DDR5' | split: ','
+          else
+            assign names = filter.values | map: 'label' | reverse
+        endcase
+      -%}
+      {%- if shown > 0 -%}
+        <li class="charger-finder__sep" aria-hidden="true"></li>
+      {%- endif -%}
+      {%- for name in names -%}
+        {%- for value in filter.values -%}
+          {%- if value.label == name -%}
+            {%- if value.count > 0 or value.active -%}
+              {%- assign shown = shown | plus: 1 -%}
+              <li>
+                <facet-remove>
+                  <a
+                    class="charger-finder__chip{% if value.active %} is-active{% endif %}"
+                    href="{% if value.active %}{{ value.url_to_remove }}{% else %}{{ base_url }}{{ filter.param_name }}={{ value.value | replace: '&#39;', "'" | url_encode }}{% endif %}"
+                    {% if value.active %}
+                      aria-current="true"
+                    {% endif %}
+                  >
+                    {{- value.label | escape -}}
+                  </a>
+                </facet-remove>
+              </li>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
+  {%- assign label_key = 'sections.quick_filters.' | append: keys.first | append: '_label' -%}
+  {{ 'section-charger-finder.css' | asset_url | stylesheet_tag }}
+  <div class="charger-finder page-width">
+    <p class="charger-finder__label" id="QuickFilters-{{ section.id }}">{{ label_key | t }}</p>
+    <ul class="quick-filters charger-finder__chips list-unstyled" aria-labelledby="QuickFilters-{{ section.id }}">
+      <li>
+        <facet-remove>
+          <a
+            class="charger-finder__chip{% unless any_active %} is-active{% endunless %}"
+            href="{{ collection.url }}"
+            {% unless any_active %}
+              aria-current="true"
+            {% endunless %}
+          >
+            {{- 'sections.charger_finder.all' | t -}}
+          </a>
+        </facet-remove>
+      </li>
+      {{ groups }}
+    </ul>
+  </div>
+{%- endif -%}

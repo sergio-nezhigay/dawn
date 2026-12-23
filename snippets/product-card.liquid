@@ -5,7 +5,8 @@
   Buy adds single-variant products to the cart drawer (Dawn product-form); other products link to the product page.
   Sold-out products show "Sold out" instead of the price (never a 0 price) and a Details link instead of Buy.
   Laptop charger adapters (specifications.dc_size set) also show plug size + power on the image and the laptop brands
-  they fit (cable.compatible_brands) under the title.
+  they fit (cable.compatible_brands) under the title. Memory modules (specifications.type = DDR...) show the type and
+  the speed there instead.
   Styles live in assets/component-product-card.css.
 
   Accepts:
@@ -32,6 +33,15 @@
   assign sizes = '(min-width: 990px) 240px, (min-width: 750px) 30vw, 45vw'
   assign image_alt = product.featured_media.alt | default: product.title
   assign dc_size = product.metafields.specifications.dc_size.value
+  assign badge_main = dc_size
+  assign badge_second = product.metafields.specifications.power_w.value
+  if dc_size == blank
+    assign memory_type = product.metafields.specifications.type.value | append: '' | slice: 0, 3
+    if memory_type == 'DDR'
+      assign badge_main = product.metafields.specifications.type.value
+      assign badge_second = product.metafields.specifications.frequency.value
+    endif
+  endif
   assign second = product.media[1]
   if second.media_type != 'image'
     assign second = nil
@@ -58,12 +68,12 @@
         }}
       {%- endif -%}
     {%- endif -%}
-    {%- if dc_size != blank -%}
+    {%- if badge_main != blank -%}
       <span class="product-card__specs">
-        <span class="product-card__spec">{{ dc_size | escape }}</span>
-        {%- if product.metafields.specifications.power_w.value != blank -%}
+        <span class="product-card__spec">{{ badge_main | escape }}</span>
+        {%- if badge_second != blank -%}
           <span class="product-card__spec product-card__spec--power">
-            {{- product.metafields.specifications.power_w.value | escape -}}
+            {{- badge_second | escape -}}
           </span>
         {%- endif -%}
       </span>

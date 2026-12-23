@@ -630,6 +630,11 @@
       "view_all": "View all",
       "view_all_mobile": "View all best sellers"
     },
+    "quick_filters": {
+      "additional_properties_label": "What is the memory for?",
+      "additional_properties_order_html": "For laptop,For PC",
+      "frequency_label": "Which speed?"
+    },
     "charger_finder": {
       "brands_label": "Which laptop?",
       "more_filters": "More filters:",

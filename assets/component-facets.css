@@ -36,6 +36,7 @@ main:has(.mobile-facets__disclosure.menu-opening) {
 
   /* The product count ("227 of 455") beside the filter button stays on one line */
   .product-count__text {
+    letter-spacing: normal;
     white-space: nowrap;
   }
 }
@@ -57,7 +58,8 @@ main:has(.mobile-facets__disclosure.menu-opening) {
 
 @media screen and (max-width: 989px) {
   .facets-container {
-    grid-template-columns: auto minmax(0, max-content);
+    /* The product count takes the width it needs; the filter button gets the rest */
+    grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 2rem;
   }
   .overflow-hidden-mobile #shopify-block-Aei90bkNQTDZhTVdLS__11540801135891226883 {

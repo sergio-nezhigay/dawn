@@ -76,6 +76,7 @@
 {%- endstyle -%}
 
 <div class="section-{{ section.id }}-padding gradient">
+  {% render 'quick-filters', entries: section.settings.quick_filters %}
   {%- paginate collection.products by section.settings.products_per_page -%}
     {%- liquid
       comment
@@ -541,6 +542,13 @@
       "id": "open_filters",
       "label": "Filters open on load",
       "info": "Comma-separated filter param names open in the sidebar, e.g. filter.p.m.specifications.dc_size. Empty = only the first"
+    },
+    {
+      "type": "text",
+      "id": "quick_filters",
+      "label": "Quick filter buttons above the products",
+      "info": "Comma-separated handle:key pairs (key = specifications metafield: additional_properties, type or frequency; join two with +), e.g. pamyat:additional_properties+type. Collections not listed show no buttons",
+      "default": "pamyat:additional_properties+type, sodimm-ddr4-16gb:frequency, sodimm-ddr4-8gb:frequency, sodimm-ddr4-4gb:frequency, dimm-ddr4-8gb:frequency, sodimm-ddr3-4gb:frequency"
     },
     {
       "type": "number",
