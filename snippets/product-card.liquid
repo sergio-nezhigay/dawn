@@ -34,11 +34,13 @@
   assign image_alt = product.featured_media.alt | default: product.title
   assign dc_size = product.metafields.specifications.dc_size.value
   assign badge_main = dc_size
-  assign badge_second = product.metafields.specifications.power_w.value
-  if dc_size == blank
-    assign memory_type = product.metafields.specifications.type.value | append: '' | slice: 0, 3
-    if memory_type == 'DDR'
-      assign badge_main = product.metafields.specifications.type.value
+  if dc_size != blank
+    assign badge_second = product.metafields.specifications.power_w.value
+  else
+    assign spec_type = product.metafields.specifications.type.value | append: ''
+    assign spec_prefix = spec_type | slice: 0, 3
+    if spec_prefix == 'DDR'
+      assign badge_main = spec_type
       assign badge_second = product.metafields.specifications.frequency.value
     endif
   endif

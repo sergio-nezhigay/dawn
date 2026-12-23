@@ -17,6 +17,7 @@
       break
     endif
   endfor
+  assign has_filters = false
   assign any_active = false
   assign shown = 0
 -%}
@@ -26,6 +27,7 @@
     {%- for filter in collection.filters -%}
       {%- if filter.param_name != param -%}{%- continue -%}{%- endif -%}
       {%- liquid
+        assign has_filters = true
         if filter.active_values.size > 0
           assign any_active = true
         endif
@@ -75,7 +77,8 @@
     {%- endfor -%}
   {%- endfor -%}
 {%- endcapture -%}
-{%- if shown > 0 -%}
+{%- comment -%} The row stays even when nothing matches (only "All" left), so facets.js always has it to refresh {%- endcomment -%}
+{%- if has_filters -%}
   {%- assign label_key = 'sections.quick_filters.' | append: keys.first | append: '_label' -%}
   {{ 'section-charger-finder.css' | asset_url | stylesheet_tag }}
   <div class="charger-finder page-width">
