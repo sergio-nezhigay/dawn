@@ -1,0 +1,18 @@
+{%- doc -%}
+  Dispatch term text. The step comes from supplier-sync (product metafield custom.dispatch_step):
+  2 = 2-5 working days, 3 = 4-8, 4 = manager confirms. Empty, 1 or unknown = 1-2 working days.
+  Keep the ranges equal to handlingTime in product-structured-data.liquid.
+  @param {number} [step] - dispatch step
+  @example
+  {% render 'dispatch-term', step: 3 %}
+{%- enddoc -%}
+{%- case step -%}
+  {%- when 2 -%}
+    {{- 'products.product.dispatch_time_short' | t -}}
+  {%- when 3 -%}
+    {{- 'products.product.dispatch_time_week' | t -}}
+  {%- when 4 -%}
+    {{- 'products.product.dispatch_time_order' | t -}}
+  {%- else -%}
+    {{- 'products.product.dispatch_time' | t -}}
+{%- endcase -%}
