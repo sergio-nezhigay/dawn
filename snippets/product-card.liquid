@@ -101,6 +101,7 @@
       <product-form data-section-id="{{ section_id }}" data-hide-errors="true">
         {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
           <input type="hidden" name="id" value="{{ variant.id }}">
+          <input type="hidden" name="properties[_d]" value="{{ variant.metafields.custom.delta | default: '' | escape }}">
           <button type="submit" name="add" class="ui-btn ui-btn--primary ui-btn--sm product-card__buy">
             <span>{{ 'products.product.buy' | t }}</span>
             {%- render 'loading-spinner' -%}
