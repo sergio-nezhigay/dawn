@@ -877,7 +877,7 @@
         "optional_first_name_label": "Ім'я",
         "last_name_label": "Прізвище",
         "address_title": "Адреса",
-        "address1_label": "Номер відділення нової пошти (або адреса для доставки кур'єром)",
+        "address1_label": "№ відділення НП або адреса для кур'єра",
         "city_label": "Населений пункт",
         "postal_code_label": "Індекс (залиште 12345)",
         "postal_code_placeholder": "Індекс (залиште 12345)",
