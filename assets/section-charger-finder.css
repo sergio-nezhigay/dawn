@@ -52,6 +52,16 @@
   font-weight: 700;
 }
 
+/* Thin line between two groups of buttons in one row (snippets/quick-filters.liquid) */
+.charger-finder__sep {
+  flex: none;
+  align-self: center;
+  width: 1px;
+  height: 24px;
+  margin: 0 4px;
+  background: var(--ui-line);
+}
+
 /* Phones: one row that scrolls sideways, running to the screen edges; the fade on the right says "there is more" */
 @media screen and (max-width: 749px) {
   .charger-finder__chips {
