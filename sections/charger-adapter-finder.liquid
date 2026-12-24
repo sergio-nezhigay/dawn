@@ -13,13 +13,8 @@
 {%- liquid
   assign size_param = 'filter.p.m.specifications.dc_size'
   assign power_param = 'filter.p.m.specifications.power_w'
-  for filter in collection.filters
-    if filter.param_name == size_param
-      assign size_filter = filter
-    elsif filter.param_name == power_param
-      assign power_filter = filter
-    endif
-  endfor
+  assign size_filter = collection.filters | where: 'param_name', size_param | first
+  assign power_filter = collection.filters | where: 'param_name', power_param | first
   # Translated settings can have spaces after the commas
   assign pin_sizes = section.settings.pin_sizes | replace: ', ', ',' | split: ','
 -%}

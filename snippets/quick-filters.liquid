@@ -21,13 +21,14 @@
       break
     endif
   endfor
-  assign namespace = 'specifications'
-  assign label_key = 'sections.quick_filters.' | append: keys.first | append: '_label'
   if brands
     assign namespace = 'cable'
     assign keys = 'compatible_brands' | split: ','
     assign clear_url = collection.url
     assign label_key = 'sections.charger_finder.brands_label'
+  else
+    assign namespace = 'specifications'
+    assign label_key = 'sections.quick_filters.' | append: keys.first | append: '_label'
   endif
   assign has_filters = false
   assign any_active = false
