@@ -1,11 +1,15 @@
 {%- doc -%}
-  One row of filter buttons above a collection's products (memory pages), with the look of the charger page's brand
-  buttons (assets/section-charger-finder.css). A button replaces the choice in its own group and keeps the other
-  filters; "All" clears every filter, as on the charger page. <facet-remove> turns taps into AJAX (assets/facets.js),
-  which also refreshes the ul.quick-filters after any filter change. Renders nothing for collections not listed.
+  One row of filter buttons (look: assets/section-charger-finder.css), used two ways:
+  - entries: memory pages, above the products. A button replaces the choice in its own group and keeps the other
+    filters; values with no products are hidden. Renders nothing for collections not listed.
+  - brands: charger page (sections/charger-adapter-finder.liquid). A button sets only the brand and drops the other
+    filters, so every brand stays visible and never leads to 0 products.
+  "All" clears every filter. <facet-remove> turns taps into AJAX; assets/facets.js refreshes [data-filter-view] after
+  any filter change. The caller adds the .charger-finder wrapper.
   Filter values come HTML-escaped (an apostrophe is &#39;), so it is put back before url_encode.
 
-  @param {string} entries - Comma-separated handle:key pairs; key = specifications metafield key, "a+b" = two groups
+  @param {string} [entries] - Comma-separated handle:key pairs; key = specifications metafield key, "a+b" = two groups
+  @param {string} [brands] - Comma-separated brands (values of the compatibility filter), in button order
 {%- enddoc -%}
 {%- liquid
   assign entry_list = entries | split: ','
@@ -17,13 +21,21 @@
       break
     endif
   endfor
+  assign namespace = 'specifications'
+  assign label_key = 'sections.quick_filters.' | append: keys.first | append: '_label'
+  if brands
+    assign namespace = 'cable'
+    assign keys = 'compatible_brands' | split: ','
+    assign clear_url = collection.url
+    assign label_key = 'sections.charger_finder.brands_label'
+  endif
   assign has_filters = false
   assign any_active = false
   assign shown = 0
 -%}
 {%- capture groups -%}
   {%- for key in keys -%}
-    {%- assign param = 'filter.p.m.specifications.' | append: key -%}
+    {%- assign param = 'filter.p.m.' | append: namespace | append: '.' | append: key -%}
     {%- for filter in collection.filters -%}
       {%- if filter.param_name != param -%}{%- continue -%}{%- endif -%}
       {%- liquid
@@ -31,7 +43,7 @@
         if filter.active_values.size > 0
           assign any_active = true
         endif
-        assign base_url = filter.url_to_remove
+        assign base_url = clear_url | default: filter.url_to_remove
         if base_url contains '?'
           assign base_url = base_url | append: '&'
         else
@@ -41,6 +53,8 @@
           Main choices first; values not named here are left to the filter panel. Speeds: fastest first
         endcomment
         case key
+          when 'compatible_brands'
+            assign names = brands | replace: ', ', ',' | split: ','
           when 'additional_properties'
             assign names = 'sections.quick_filters.additional_properties_order_html' | t | split: ','
           when 'type'
@@ -54,19 +68,34 @@
       {%- endif -%}
       {%- for name in names -%}
         {%- for value in filter.values -%}
-          {%- if value.label == name -%}
-            {%- if value.count > 0 or value.active -%}
+          {%- liquid
+            assign value_name = value.label
+            assign label = value.label
+            assign value_encoded = value.value | url_encode
+            comment
+              Apple is translated in the Russian filter; .liquid files can't hold Cyrillic, so compare its url_encode form
+            endcomment
+            case value_encoded
+              when 'Apple', '%D0%AF%D0%B1%D0%BB%D0%BE%D0%BA%D0%BE'
+                assign value_name = 'Apple'
+                assign label = 'Apple MagSafe'
+              when 'Microsoft'
+                assign label = 'Surface'
+            endcase
+          -%}
+          {%- if value_name == name -%}
+            {%- if value.count > 0 or value.active or brands -%}
               {%- assign shown = shown | plus: 1 -%}
               <li>
                 <facet-remove>
                   <a
                     class="charger-finder__chip{% if value.active %} is-active{% endif %}"
-                    href="{% if value.active %}{{ value.url_to_remove }}{% else %}{{ base_url }}{{ filter.param_name }}={{ value.value | replace: '&#39;', "'" | url_encode }}{% endif %}"
+                    href="{% if value.active %}{{ clear_url | default: value.url_to_remove }}{% else %}{{ base_url }}{{ filter.param_name }}={{ value.value | replace: '&#39;', "'" | url_encode }}{% endif %}"
                     {% if value.active %}
                       aria-current="true"
                     {% endif %}
                   >
-                    {{- value.label | escape -}}
+                    {{- label | escape -}}
                   </a>
                 </facet-remove>
               </li>
@@ -79,25 +108,25 @@
 {%- endcapture -%}
 {%- comment -%} The row stays even when nothing matches (only "All" left), so facets.js always has it to refresh {%- endcomment -%}
 {%- if has_filters -%}
-  {%- assign label_key = 'sections.quick_filters.' | append: keys.first | append: '_label' -%}
-  {{ 'section-charger-finder.css' | asset_url | stylesheet_tag }}
-  <div class="charger-finder page-width">
-    <p class="charger-finder__label" id="QuickFilters-{{ section.id }}">{{ label_key | t }}</p>
-    <ul class="quick-filters charger-finder__chips list-unstyled" aria-labelledby="QuickFilters-{{ section.id }}">
-      <li>
-        <facet-remove>
-          <a
-            class="charger-finder__chip{% unless any_active %} is-active{% endunless %}"
-            href="{{ collection.url }}"
-            {% unless any_active %}
-              aria-current="true"
-            {% endunless %}
-          >
-            {{- 'sections.charger_finder.all' | t -}}
-          </a>
-        </facet-remove>
-      </li>
-      {{ groups }}
-    </ul>
-  </div>
+  <p class="charger-finder__label" id="QuickFilters-{{ section.id }}">{{ label_key | t }}</p>
+  <ul
+    class="charger-finder__chips list-unstyled"
+    aria-labelledby="QuickFilters-{{ section.id }}"
+    data-filter-view="buttons"
+  >
+    <li>
+      <facet-remove>
+        <a
+          class="charger-finder__chip{% unless any_active %} is-active{% endunless %}"
+          href="{{ collection.url }}"
+          {% unless any_active %}
+            aria-current="true"
+          {% endunless %}
+        >
+          {{- 'sections.charger_finder.all' | t -}}
+        </a>
+      </facet-remove>
+    </li>
+    {{ groups }}
+  </ul>
 {%- endif -%}

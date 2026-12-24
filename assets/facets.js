@@ -55,7 +55,28 @@ class FacetFiltersForm extends HTMLElement {
         : FacetFiltersForm.renderSectionFromFetch(url, event);
     });
 
+    // Charger page: the filter buttons and the plug-size guide live in their own section
+    const outerSection = document.querySelector('[data-filter-section]')?.dataset.filterSection;
+    if (outerSection) {
+      fetch(`${window.location.pathname}?section_id=${outerSection}&${searchParams}`)
+        .then((response) => response.text())
+        .then((html) => {
+          if (searchParams !== FacetFiltersForm.searchParamsPrev) return;
+          FacetFiltersForm.renderFilterViews(new DOMParser().parseFromString(html, 'text/html'));
+        });
+    }
+
     if (updateURLHash) FacetFiltersForm.updateURLHash(searchParams);
+  }
+
+  // Parts outside the filter panel that show the chosen filters (snippets/quick-filters.liquid, charger page)
+  static renderFilterViews(html) {
+    document.querySelectorAll('[data-filter-view]').forEach((target) => {
+      const source = html.querySelector(`[data-filter-view="${target.dataset.filterView}"]`);
+      if (!source) return;
+      target.className = source.className;
+      target.innerHTML = source.innerHTML;
+    });
   }
 
   static renderSectionFromFetch(url, event) {
@@ -197,12 +218,14 @@ class FacetFiltersForm extends HTMLElement {
   }
 
   static renderAdditionalElements(html) {
-    const mobileElementSelectors = ['.mobile-facets__open', '.mobile-facets__count', '.sorting', '.quick-filters'];
+    const mobileElementSelectors = ['.mobile-facets__open', '.mobile-facets__count', '.sorting'];
 
     mobileElementSelectors.forEach((selector) => {
       if (!html.querySelector(selector)) return;
       document.querySelector(selector).innerHTML = html.querySelector(selector).innerHTML;
     });
+
+    FacetFiltersForm.renderFilterViews(html);
 
     // Every drawer button says the new product count ("Show 24 products"), including the ones in open panels
     const showResults = html.querySelector('.mobile-facets__show');

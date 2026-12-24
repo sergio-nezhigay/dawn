@@ -76,7 +76,11 @@
 {%- endstyle -%}
 
 <div class="section-{{ section.id }}-padding gradient">
-  {% render 'quick-filters', entries: section.settings.quick_filters %}
+  {%- capture quick_filters -%}{% render 'quick-filters', entries: section.settings.quick_filters %}{%- endcapture -%}
+  {%- if quick_filters != blank -%}
+    {{ 'section-charger-finder.css' | asset_url | stylesheet_tag }}
+    <div class="charger-finder page-width">{{ quick_filters }}</div>
+  {%- endif -%}
   {%- paginate collection.products by section.settings.products_per_page -%}
     {%- liquid
       comment
