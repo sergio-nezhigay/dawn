@@ -49,9 +49,7 @@
         else
           assign base_url = base_url | append: '?'
         endif
-        comment
-          Main choices first; values not named here are left to the filter panel. Speeds: fastest first
-        endcomment
+        # Main choices first; values not named here are left to the filter panel. Speeds: fastest first
         case key
           when 'compatible_brands'
             assign names = brands | replace: ', ', ',' | split: ','
@@ -72,9 +70,7 @@
             assign value_name = value.label
             assign label = value.label
             assign value_encoded = value.value | url_encode
-            comment
-              Apple is translated in the Russian filter; .liquid files can't hold Cyrillic, so compare its url_encode form
-            endcomment
+            # Apple is translated in the Russian filter; .liquid files can't hold Cyrillic: compare its url_encode form
             case value_encoded
               when 'Apple', '%D0%AF%D0%B1%D0%BB%D0%BE%D0%BA%D0%BE'
                 assign value_name = 'Apple'

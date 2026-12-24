@@ -20,9 +20,7 @@
       assign power_filter = filter
     endif
   endfor
-  comment
-    Translated settings can have spaces after the commas
-  endcomment
+  # Translated settings can have spaces after the commas
   assign pin_sizes = section.settings.pin_sizes | replace: ', ', ',' | split: ','
 -%}
 <div class="charger-finder page-width" data-filter-section="{{ section.id }}">

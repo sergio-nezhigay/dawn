@@ -1,7 +1,6 @@
-// Charger adapters collection (sections/charger-adapter-finder.liquid): keeps the chosen brand button in view, and opens
-// the plug-size guide with the model helper from the "Not sure which one fits?" strip in the grid
-// (snippets/help-card.liquid). The buttons themselves are refreshed by assets/facets.js.
-// Phones show the buttons as one sideways-scrolling row
+// Charger adapters collection (sections/charger-adapter-finder.liquid): opens the plug-size guide with the model helper
+// from the "Not sure which one fits?" strip in the grid (snippets/help-card.liquid), and brings the chosen brand button
+// into view (phones: one sideways-scrolling row; assets/facets.js refreshes the buttons).
 const brandRow = document.querySelector('[data-filter-section] .charger-finder__chips');
 const showChosenBrand = () => {
   const current = brandRow.querySelector('.is-active');
