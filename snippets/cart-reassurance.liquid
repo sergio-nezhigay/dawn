@@ -1,5 +1,5 @@
 {%- doc -%}
-  Renders short reassurance lines (dispatch, payment, warranty/returns, phone) under the cart checkout button.
+  Renders short reassurance lines (delivery, dispatch, payment, warranty/returns, phone) under the cart checkout button.
   Wording rule: never promise a delivery date; dispatch time only.
   @example
   {% render 'cart-reassurance' %}
@@ -7,6 +7,10 @@
 <ul class="cart-reassurance list-unstyled" role="list">
   <li class="cart-reassurance__item">
     <span class="svg-wrapper" aria-hidden="true">{{- 'icon-truck.svg' | inline_asset_content -}}</span>
+    <span>{{ 'sections.cart.reassurance.delivery' | t }}</span>
+  </li>
+  <li class="cart-reassurance__item">
+    <span class="svg-wrapper" aria-hidden="true">{{- 'icon-clock.svg' | inline_asset_content -}}</span>
     <span>{{ 'sections.cart.reassurance.dispatch' | t }}</span>
   </li>
   <li class="cart-reassurance__item">
