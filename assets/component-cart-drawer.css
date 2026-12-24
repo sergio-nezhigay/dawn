@@ -198,13 +198,23 @@ cart-drawer-items {
     background-color: white;
 }
 
+/* Short screens: the list scrolls and the checkout button stays pinned. The whole drawer scrolls
+   only when even a small list does not fit (order comment open). */
 @media screen and (max-height: 650px) {
-  cart-drawer-items {
-    overflow: visible;
+  cart-drawer-items:not(.is-empty) {
+    min-height: 14rem;
   }
 
   .drawer__inner {
-    overflow: scroll;
+    overflow: auto;
+  }
+}
+
+/* Landscape phones: no room to pin anything, scroll the whole drawer. */
+@media screen and (max-height: 450px) {
+  cart-drawer-items:not(.is-empty) {
+    min-height: auto;
+    overflow: visible;
   }
 }
 
@@ -329,6 +339,31 @@ cart-drawer-items {
 
 :lang(en) .cart-drawer .price {
   font-weight: 700;
+}
+
+.cart-drawer .totals__total-value {
+  white-space: nowrap;
+}
+
+/* Delivery, payment and return facts (snippets/cart-drawer-facts.liquid) */
+.cart-drawer .cart-drawer-facts {
+  margin: 0 0 1.6rem;
+  padding: 0;
+  border: 0;
+}
+
+.cart-drawer .cart-drawer-facts--full .cart-drawer-facts__short {
+  display: none;
+}
+
+@media screen and (max-height: 650px) {
+  .cart-drawer .cart-drawer-facts--full .cart-reassurance__item {
+    display: none;
+  }
+
+  .cart-drawer .cart-drawer-facts--full .cart-drawer-facts__short {
+    display: flex;
+  }
 }
 
 .cart-drawer .tax-note {

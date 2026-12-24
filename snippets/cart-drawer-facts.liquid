@@ -1,0 +1,48 @@
+{%- doc -%}
+  Renders delivery, payment and return facts above the cart drawer total.
+  1-2 cart lines: three facts. 3 or more lines: one short delivery line, so the product list keeps its space.
+  Short screens always get the short line (see .cart-drawer-facts in component-cart-drawer.css).
+  Keep it inside .cart-drawer__footer: cart.js refreshes only that element on some cart updates.
+  Wording rule: no delivery price, no delivery date.
+  @example
+  {% render 'cart-drawer-facts' %}
+{%- enddoc -%}
+{%- if cart != empty -%}
+  {%- liquid
+    assign show_full = false
+    if cart.items.size < 3
+      assign show_full = true
+    endif
+
+    # Checkout hides the bank transfer when a cart mixes suppliers (the SKU part after "^")
+    assign payment_key = 'sections.cart.reassurance.payment_or_transfer'
+    assign first_supplier = cart.items.first.sku | split: '^' | last
+    for item in cart.items
+      assign supplier = item.sku | split: '^' | last
+      if supplier != first_supplier
+        assign payment_key = 'sections.cart.reassurance.payment_on_receipt'
+        break
+      endif
+    endfor
+  -%}
+  <ul class="cart-reassurance cart-drawer-facts list-unstyled{% if show_full %} cart-drawer-facts--full{% endif %}" role="list">
+    <li class="cart-reassurance__item cart-drawer-facts__short">
+      <span class="svg-wrapper" aria-hidden="true">{{- 'icon-truck.svg' | inline_asset_content -}}</span>
+      <span>{{ 'sections.cart.reassurance.delivery_short' | t }}</span>
+    </li>
+    {%- if show_full -%}
+      <li class="cart-reassurance__item">
+        <span class="svg-wrapper" aria-hidden="true">{{- 'icon-truck.svg' | inline_asset_content -}}</span>
+        <span>{{ 'sections.cart.reassurance.delivery' | t }}</span>
+      </li>
+      <li class="cart-reassurance__item">
+        <span class="svg-wrapper" aria-hidden="true">{{- 'icon-credit-card.svg' | inline_asset_content -}}</span>
+        <span>{{ payment_key | t }}</span>
+      </li>
+      <li class="cart-reassurance__item">
+        <span class="svg-wrapper" aria-hidden="true">{{- 'icon-shield-check.svg' | inline_asset_content -}}</span>
+        <span>{{ 'sections.cart.reassurance.returns_short' | t }}</span>
+      </li>
+    {%- endif -%}
+  </ul>
+{%- endif -%}
