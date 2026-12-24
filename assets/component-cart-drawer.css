@@ -361,7 +361,8 @@ cart-drawer-items {
     display: none;
   }
 
-  .cart-drawer .cart-drawer-facts--full .cart-drawer-facts__short {
+  .cart-drawer .cart-drawer-facts--full .cart-drawer-facts__short,
+  .cart-drawer .cart-drawer-facts--full .cart-drawer-facts__dispatch {
     display: flex;
   }
 }

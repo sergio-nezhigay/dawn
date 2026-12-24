@@ -1,6 +1,7 @@
 {%- doc -%}
   Renders delivery, payment and return facts above the cart drawer total.
   1-2 cart lines: three facts. 3 or more lines: one short delivery line, so the product list keeps its space.
+  A dispatch line is added in every layout when a product is slower than 1-2 working days.
   Short screens always get the short line (see .cart-drawer-facts in component-cart-drawer.css).
   Keep it inside .cart-drawer__footer: cart.js refreshes only that element on some cart updates.
   Wording rule: no delivery price, no delivery date.
@@ -13,6 +14,11 @@
     if cart.items.size < 3
       assign show_full = true
     endif
+
+    capture cart_step
+      render 'cart-dispatch-step'
+    endcapture
+    assign cart_step = cart_step | plus: 0
 
     # Checkout hides the bank transfer when a cart mixes suppliers (the SKU part after "^")
     assign payment_key = 'sections.cart.reassurance.payment_or_transfer'
@@ -35,6 +41,14 @@
         <span class="svg-wrapper" aria-hidden="true">{{- 'icon-truck.svg' | inline_asset_content -}}</span>
         <span>{{ 'sections.cart.reassurance.delivery' | t }}</span>
       </li>
+    {%- endif -%}
+    {%- if cart_step > 1 -%}
+      <li class="cart-reassurance__item cart-drawer-facts__dispatch">
+        <span class="svg-wrapper" aria-hidden="true">{{- 'icon-clock.svg' | inline_asset_content -}}</span>
+        <span>{% render 'dispatch-term', step: cart_step %}</span>
+      </li>
+    {%- endif -%}
+    {%- if show_full -%}
       <li class="cart-reassurance__item">
         <span class="svg-wrapper" aria-hidden="true">{{- 'icon-credit-card.svg' | inline_asset_content -}}</span>
         <span>{{ payment_key | t }}</span>

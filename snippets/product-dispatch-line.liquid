@@ -1,8 +1,9 @@
 {% comment %}
-  "Ships within 1-2 business days" line for the product price card.
+  Dispatch term line for the product price card (text: dispatch-term.liquid).
   Shown only for tracked, available variants (in stock or backorder); the owner allows no delivery dates.
 
   Accepts:
+  - product: {Object} the product
   - variant: {Object} the selected variant
   - id: {String} optional element id (product-info.js swaps #Dispatch-<section id> on variant change)
 {% endcomment %}
@@ -23,6 +24,6 @@
 >
   {%- if show_dispatch -%}
     <span class="svg-wrapper" aria-hidden="true">{{- 'icon-truck.svg' | inline_asset_content -}}</span>
-    {{- 'products.product.dispatch_time' | t -}}
+    {%- render 'dispatch-term', step: product.metafields.custom.dispatch_step.value -%}
   {%- endif -%}
 </p>
