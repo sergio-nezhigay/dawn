@@ -1,4 +1,5 @@
-/* Charger adapters collection: brand buttons and the plug-size guide (sections/charger-adapter-finder.liquid).
+/* Filter buttons (snippets/quick-filters.liquid: charger and memory pages) and the charger page's plug-size guide
+   (sections/charger-adapter-finder.liquid).
    The model helper form and the grid help card live in component-help-card.css. Tokens from base.css. */
 .charger-finder {
   margin-bottom: 16px;

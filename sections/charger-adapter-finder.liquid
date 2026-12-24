@@ -11,69 +11,15 @@
 <script src="{{ 'home-fit-check.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'charger-finder.js' | asset_url }}" defer="defer"></script>
 {%- liquid
-  assign brand_param = 'filter.p.m.cable.compatible_brands'
   assign size_param = 'filter.p.m.specifications.dc_size'
   assign power_param = 'filter.p.m.specifications.power_w'
-  for filter in collection.filters
-    if filter.param_name == brand_param
-      assign brand_filter = filter
-    elsif filter.param_name == size_param
-      assign size_filter = filter
-    elsif filter.param_name == power_param
-      assign power_filter = filter
-    endif
-  endfor
-  assign brand_order = section.settings.brands | split: ','
-  assign pin_sizes = section.settings.pin_sizes | split: ','
+  assign size_filter = collection.filters | where: 'param_name', size_param | first
+  assign power_filter = collection.filters | where: 'param_name', power_param | first
+  # Translated settings can have spaces after the commas
+  assign pin_sizes = section.settings.pin_sizes | replace: ', ', ',' | split: ','
 -%}
-<div class="charger-finder page-width" data-charger-finder data-brand-param="{{ brand_param }}">
-  {%- if brand_filter -%}
-    <p class="charger-finder__label" id="ChargerBrands-{{ section.id }}">{{ 'sections.charger_finder.brands_label' | t }}</p>
-    <ul class="charger-finder__chips list-unstyled" aria-labelledby="ChargerBrands-{{ section.id }}">
-      <li>
-        <a
-          class="charger-finder__chip{% if brand_filter.active_values.size == 0 %} is-active{% endif %}"
-          href="{{ collection.url }}"
-          data-brand=""
-          {% if brand_filter.active_values.size == 0 %}
-            aria-current="true"
-          {% endif %}
-        >
-          {{- 'sections.charger_finder.all' | t -}}
-        </a>
-      </li>
-      {%- for name in brand_order -%}
-        {%- assign name = name | strip -%}
-        {%- for value in brand_filter.values -%}
-          {%- comment -%} Every brand stays visible: a button sets only the brand (drops other filters), so it never leads to 0 results {%- endcomment -%}
-          {%- if value.value == name -%}
-            {%- liquid
-              case value.value
-                when 'Apple'
-                  assign label = 'Apple MagSafe'
-                when 'Microsoft'
-                  assign label = 'Surface'
-                else
-                  assign label = value.label
-              endcase
-            -%}
-            <li>
-              <a
-                class="charger-finder__chip{% if value.active %} is-active{% endif %}"
-                href="{% if value.active %}{{ collection.url }}{% else %}{{ collection.url }}?{{ brand_param }}={{ value.value | url_encode }}{% endif %}"
-                data-brand="{{ value.value | escape }}"
-                {% if value.active %}
-                  aria-current="true"
-                {% endif %}
-              >
-                {{- label | escape -}}
-              </a>
-            </li>
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endfor -%}
-    </ul>
-  {%- endif -%}
+<div class="charger-finder page-width" data-filter-section="{{ section.id }}">
+  {% render 'quick-filters', brands: section.settings.brands %}
 
   {%- comment -%}
     Shortcuts to the size and power filters (the sidebar opens only on wide screens, phones and tablets get the
@@ -89,6 +35,7 @@
             class="charger-finder__more-pill{% if filter.active_values.size > 0 %} is-active{% endif %}"
             href="#main-collection-filters"
             data-open-filter="{{ filter.param_name }}"
+            data-filter-view="{{ filter.param_name }}"
           >
             {{- filter.label | escape -}}
             {%- if filter.active_values.size > 0 %} ({{ filter.active_values.size }}){% endif -%}
@@ -113,7 +60,7 @@
         <ol class="charger-finder__steps">
           <li>{{ 'sections.charger_finder.step_label_html' | t }}</li>
           {%- if size_filter -%}
-            <li>
+            <li data-filter-view="plugs">
               {{ 'sections.charger_finder.step_compare' | t }}
               <ul class="charger-finder__plugs list-unstyled">
                 {%- for value in size_filter.values -%}
