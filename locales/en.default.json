@@ -451,7 +451,7 @@
       "note": "Order special instructions",
       "checkout": "Check out",
       "reassurance": {
-        "delivery": "Nova Poshta delivery at the carrier's rate, paid on receipt",
+        "delivery": "Nova Poshta delivery at the carrier's rate",
         "delivery_short": "Delivery at Nova Poshta's rate",
         "payment_or_transfer": "Pay for the goods on receipt or transfer to a PrivatBank card",
         "payment_on_receipt": "Pay for the goods on receipt",
