@@ -638,7 +638,16 @@
     "quick_filters": {
       "additional_properties_label": "Для чого пам'ять?",
       "additional_properties_order_html": "Для ноутбука,Для комп'ютера",
-      "frequency_label": "Яка частота?"
+      "frequency_label": "Яка частота?",
+      "interface_label": "Що підключаєте?",
+      "interfaces": {
+        "rs232": "COM-порт (RS232)",
+        "rs485": "RS485 / RS422",
+        "rj45": "Консоль Cisco (RJ45)",
+        "ttl": "TTL / UART",
+        "can": "CAN",
+        "ethernet": "Ethernet"
+      }
     },
     "charger_finder": {
       "brands_label": "Для якого ноутбука?",

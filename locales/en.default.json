@@ -638,7 +638,16 @@
     "quick_filters": {
       "additional_properties_label": "What is the memory for?",
       "additional_properties_order_html": "For laptop,For PC",
-      "frequency_label": "Which speed?"
+      "frequency_label": "Which speed?",
+      "interface_label": "What are you connecting?",
+      "interfaces": {
+        "rs232": "COM port (RS232)",
+        "rs485": "RS485 / RS422",
+        "rj45": "Cisco console (RJ45)",
+        "ttl": "TTL / UART",
+        "can": "CAN",
+        "ethernet": "Ethernet"
+      }
     },
     "charger_finder": {
       "brands_label": "Which laptop?",
