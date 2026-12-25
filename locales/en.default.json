@@ -454,8 +454,7 @@
       "note": "Order special instructions",
       "checkout": "Check out",
       "ssd_offer": {
-        "title": "Add an SSD with {{ percent }}% off",
-        "note": "This price applies together with memory. The SSD ships in a separate parcel.",
+        "title": "Cheaper together: SSD −{{ percent }}%",
         "sata": "2.5\" SATA",
         "nvme": "M.2 NVMe – check that you have the slot",
         "add": "Add"
