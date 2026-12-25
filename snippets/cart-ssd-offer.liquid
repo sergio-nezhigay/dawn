@@ -73,8 +73,9 @@
             </span>
           </div>
           <product-form data-hide-errors="true">
+            {%- comment -%} No data-type here: product-price-update.js puts the Google discount into the first add-to-cart-form {%- endcomment -%}
             {%- assign form_id = 'SsdOffer-' | append: ssd.id -%}
-            {%- form 'product', ssd, id: form_id, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+            {%- form 'product', ssd, id: form_id, novalidate: 'novalidate' -%}
               <input type="hidden" name="id" value="{{ variant.id }}">
               <input type="hidden" name="properties[_offer]" value="ssd-cart">
               <input type="hidden" name="properties[_d]" value="{{ profit }}">
