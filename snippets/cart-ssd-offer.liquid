@@ -1,0 +1,97 @@
+{%- doc -%}
+  Offers two SSDs in the cart drawer when the cart has tagged memory and no SSD yet.
+  - Memory tags and SSD collections share the names ssd-offer-ddr3 and ssd-offer-ddr4.
+    The first two available products of the collection are shown. With both tags the DDR3 one (2.5" SATA) wins.
+  - The price cut itself is the automatic discount in Shopify admin > Discounts. The theme setting ssd_offer_percent
+    only draws the price, so both must have the same percent. 0 hides the offer.
+  - Hidden when a cart line already has a discount: Shopify allows one product discount per line, so adding the SSD
+    would cancel the discount on the memory.
+  Keep it inside .cart-drawer__footer, before cart-drawer-facts: cart.js refreshes only that element on some cart
+  updates, and component-cart-drawer.css shortens the facts after the offer on short screens.
+  @example
+  {% render 'cart-ssd-offer' %}
+{%- enddoc -%}
+{%- liquid
+  assign percent = settings.ssd_offer_percent
+  assign offer_handle = ''
+  if percent > 0
+    for item in cart.items
+      assign item_collections = item.product.collections | map: 'handle'
+      if item_collections contains 'ssd' or item.line_level_total_discount > 0
+        assign offer_handle = ''
+        break
+      endif
+      if item.product.tags contains 'ssd-offer-ddr3'
+        assign offer_handle = 'ssd-offer-ddr3'
+      elsif item.product.tags contains 'ssd-offer-ddr4' and offer_handle == ''
+        assign offer_handle = 'ssd-offer-ddr4'
+      endif
+    endfor
+  endif
+  if offer_handle != ''
+    assign ssds = collections[offer_handle].products | where: 'available'
+  endif
+-%}
+{%- if ssds.size > 0 -%}
+  <section class="ssd-offer" aria-labelledby="SsdOfferTitle">
+    <h3 class="ssd-offer__title" id="SsdOfferTitle">{{ 'sections.cart.ssd_offer.title' | t: percent: percent }}</h3>
+    <p class="ssd-offer__note">{{ 'sections.cart.ssd_offer.note' | t }}</p>
+    <ul class="ssd-offer__list list-unstyled" role="list">
+      {%- for ssd in ssds limit: 2 -%}
+        {%- liquid
+          assign variant = ssd.selected_or_first_available_variant
+          assign cut = variant.price | times: percent | divided_by: 100
+          assign offer_price = variant.price | minus: cut
+          assign name = ssd.title | split: ' (' | first | split: 'SSD ' | last | prepend: 'SSD '
+          assign type_key = 'sections.cart.ssd_offer.sata'
+          if ssd.title contains 'M.2'
+            assign type_key = 'sections.cart.ssd_offer.nvme'
+          endif
+          # Profit for the analytics pixel (whole hryvnias), less the discount
+          assign profit = variant.metafields.custom.delta.value
+          if profit != blank
+            assign cut_uah = cut | divided_by: 100.0 | round
+            assign profit = profit | minus: cut_uah | at_least: 0
+          endif
+        -%}
+        <li class="ssd-offer__row">
+          {{
+            ssd.featured_media
+            | image_url: width: 120
+            | image_tag: widths: '40, 80, 120', sizes: '40px', loading: 'lazy', alt: '', class: 'ssd-offer__image'
+          }}
+          <div class="ssd-offer__info">
+            <a class="ssd-offer__name" href="{{ ssd.url }}">{{ name | escape }}</a>
+            <span class="ssd-offer__type">{{ type_key | t }}</span>
+            <span class="ssd-offer__price">
+              <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+              {{ offer_price | money_without_currency }}&nbsp;{{ cart.currency.symbol }}
+              <s>
+                <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+                {{- variant.price | money_without_currency }}&nbsp;{{ cart.currency.symbol -}}
+              </s>
+            </span>
+          </div>
+          <product-form data-hide-errors="true">
+            {%- comment -%} No data-type here: product-price-update.js puts the Google discount into the first add-to-cart-form {%- endcomment -%}
+            {%- assign form_id = 'SsdOffer-' | append: ssd.id -%}
+            {%- form 'product', ssd, id: form_id, novalidate: 'novalidate' -%}
+              <input type="hidden" name="id" value="{{ variant.id }}">
+              <input type="hidden" name="properties[_offer]" value="ssd-cart">
+              <input type="hidden" name="properties[_d]" value="{{ profit }}">
+              <button
+                type="submit"
+                name="add"
+                class="ui-btn ui-btn--ghost ui-btn--sm ssd-offer__add"
+                aria-label="{{ 'sections.cart.ssd_offer.add' | t }} {{ name | escape }}"
+              >
+                <span>{{ 'sections.cart.ssd_offer.add' | t }}</span>
+                {%- render 'loading-spinner' -%}
+              </button>
+            {%- endform -%}
+          </product-form>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+{%- endif -%}

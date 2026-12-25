@@ -367,6 +367,112 @@ cart-drawer-items {
   }
 }
 
+/* SSD offer with memory (snippets/cart-ssd-offer.liquid) */
+.ssd-offer {
+  margin-bottom: 1.2rem;
+  padding: 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--ui-blue) 25%, var(--ui-line));
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-tint);
+  color: var(--ui-text);
+}
+
+.ssd-offer__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ssd-offer__note {
+  margin: 0.2rem 0 0.6rem;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  color: var(--ui-muted);
+}
+
+.ssd-offer__row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--ui-line);
+}
+
+.ssd-offer__row:last-child {
+  padding-bottom: 0;
+}
+
+.ssd-offer__image {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 4px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.ssd-offer__info {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  font-size: 1.3rem;
+  line-height: 1.35;
+}
+
+.ssd-offer__name {
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ssd-offer__type {
+  font-size: 1.2rem;
+  color: var(--ui-muted);
+}
+
+.ssd-offer__price {
+  font-weight: 700;
+}
+
+.ssd-offer__price s {
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--ui-muted);
+}
+
+.ssd-offer__add {
+  position: relative;
+}
+
+.ssd-offer__add.loading > span {
+  visibility: hidden;
+}
+
+.ssd-offer__add .loading__spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Shorter phones: one SSD and the one-line fact, so the product stays visible above them */
+@media screen and (max-height: 760px) {
+  .ssd-offer__row + .ssd-offer__row,
+  .cart-drawer .ssd-offer ~ .cart-drawer-facts--full .cart-reassurance__item {
+    display: none;
+  }
+
+  .ssd-offer__row:first-child {
+    padding-bottom: 0;
+  }
+
+  .cart-drawer .ssd-offer ~ .cart-drawer-facts--full .cart-drawer-facts__short,
+  .cart-drawer .ssd-offer ~ .cart-drawer-facts--full .cart-drawer-facts__dispatch {
+    display: flex;
+  }
+}
+
 .cart-drawer .tax-note {
   margin: 1.2rem 0 2rem auto;
   text-align: left;

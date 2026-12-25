@@ -345,6 +345,10 @@
             "label": "Collection",
             "info": "Shown when cart drawer is empty"
           }
+        },
+        "ssd_offer_percent": {
+          "label": "SSD offer with memory",
+          "info": "Must equal the automatic discount in Discounts. 0 hides the offer."
         }
       }
     },

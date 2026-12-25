@@ -9,6 +9,7 @@
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
 
 <style>
@@ -216,10 +217,13 @@
                             aria-label="{{ 'customer.order.discount' | t }}"
                           >
                             {%- for discount in item.line_level_discount_allocations -%}
-                              <li class="discounts__discount">
-                                {{- 'icon-discount.svg' | inline_asset_content -}}
-                                {{ discount.discount_application.title }}
-                              </li>
+                              {%- comment -%} "Buy X, get Y" also marks the bought product, with a zero amount {%- endcomment -%}
+                              {%- if discount.amount > 0 -%}
+                                <li class="discounts__discount">
+                                  {{- 'icon-discount.svg' | inline_asset_content -}}
+                                  {{ discount.discount_application.title }}
+                                </li>
+                              {%- endif -%}
                             {%- endfor -%}
                           </ul>
                         </td>
@@ -484,6 +488,7 @@
         <!-- Subtotals -->
 
         <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
+          {% render 'cart-ssd-offer' %}
           {% render 'cart-drawer-facts' %}
 
           <div>
