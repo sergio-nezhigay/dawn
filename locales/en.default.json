@@ -460,12 +460,12 @@
         "add": "Add"
       },
       "reassurance": {
-        "delivery": "Nova Poshta delivery at the carrier's rate",
-        "delivery_short": "Delivery at Nova Poshta's rate",
-        "payment_or_transfer": "Pay for the goods on receipt or transfer to a PrivatBank card",
-        "payment_on_receipt": "Pay for the goods on receipt",
+        "delivery": "Nova Poshta delivery",
+        "delivery_short": "Nova Poshta delivery",
+        "payment_or_transfer": "Pay on delivery or prepayment",
+        "payment_on_receipt": "Pay on delivery",
         "returns_short": "Return or exchange within 14 days",
-        "payment": "Pay on delivery or prepay to a PrivatBank card",
+        "payment": "Pay on delivery or prepayment",
         "returns": "Warranty. Return or exchange within 14 days",
         "help": "Questions? Call:",
         "note_placeholder": "For example: a good time to call or delivery wishes"
