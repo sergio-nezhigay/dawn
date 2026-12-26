@@ -883,7 +883,10 @@
     },
     "checkout": {
       "payment": {
-        "card_fields_unavailable_html": "Credit and debit card payments are currently unavailable.<br> <a href=\"%{current_url}\">Refresh the page</a> or try again later.",
+        "card_fields_unavailable_html": {
+          "few": "Credit and debit card payments are currently unavailable.<br><a href=\"%{current_url}\">Refresh this page</a> or try another payment method.",
+          "many": "Credit and debit card payments are currently unavailable.<br><a href=\"%{current_url}\">Refresh this page</a> or try another payment method."
+        },
         "crypto_payment_method": {
           "cashback_descriptor": {
             "few": "You will receive cashback in %{count} days",
