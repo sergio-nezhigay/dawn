@@ -46,12 +46,6 @@
           if ssd.title contains 'M.2'
             assign type_key = 'sections.cart.ssd_offer.nvme'
           endif
-          # Profit for the analytics pixel (whole hryvnias), less the discount
-          assign profit = variant.metafields.custom.delta.value
-          if profit != blank
-            assign cut_uah = cut | divided_by: 100.0 | round
-            assign profit = profit | minus: cut_uah | at_least: 0
-          endif
         -%}
         <li class="ssd-offer__row">
           {{
@@ -77,7 +71,7 @@
             {%- form 'product', ssd, id: form_id, novalidate: 'novalidate' -%}
               <input type="hidden" name="id" value="{{ variant.id }}">
               <input type="hidden" name="properties[_offer]" value="ssd-cart">
-              <input type="hidden" name="properties[_d]" value="{{ profit }}">
+              <input type="hidden" name="properties[_d]" value="{{ variant.metafields.custom.delta | default: '' | escape }}">
               <button
                 type="submit"
                 name="add"

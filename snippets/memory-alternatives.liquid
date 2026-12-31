@@ -46,6 +46,7 @@
       <product-form class="memory-alternatives-jump__buy" data-section-id="{{ section_id }}">
         {%- form 'product', best, id: form_id, novalidate: 'novalidate', class: 'memory-alternatives-jump__form' -%}
           <input type="hidden" name="id" value="{{ best_variant.id }}">
+          <input type="hidden" name="properties[_d]" value="{{ best_variant.metafields.custom.delta | default: '' | escape }}">
           <span class="memory-alternatives-jump__price">
             {{- best_variant.price | money_without_currency }}
             {{ cart.currency.symbol -}}
@@ -107,6 +108,7 @@
         <product-form class="memory-alternatives__buy" data-section-id="{{ section_id }}">
           {%- form 'product', best, id: form_id, novalidate: 'novalidate', class: 'memory-alternatives__form' -%}
             <input type="hidden" name="id" value="{{ best_variant.id }}">
+            <input type="hidden" name="properties[_d]" value="{{ best_variant.metafields.custom.delta | default: '' | escape }}">
             <span class="memory-alternatives__price">
               {{- best_variant.price | money_without_currency }}
               {{ cart.currency.symbol -}}

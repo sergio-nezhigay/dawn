@@ -321,6 +321,7 @@
                       disabled
                     {% endif %}
                   >
+                  <input type="hidden" name="properties[_d]" value="{{ card_product.selected_or_first_available_variant.metafields.custom.delta | default: '' | escape }}">
                   <button
                     id="{{ product_form_id }}-submit"
                     type="submit"
