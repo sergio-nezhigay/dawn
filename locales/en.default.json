@@ -144,6 +144,9 @@
       "description_read_more": "Read more",
       "description_read_less": "Show less",
       "dispatch_time": "Ships within 1–2 business days",
+      "dispatch_time_short": "Ships within 2–5 business days",
+      "dispatch_time_week": "Ships within 4–8 business days",
+      "dispatch_time_order": "Our manager will confirm the dispatch time",
       "inventory_in_stock": "In stock",
       "inventory_in_stock_show_count": "{{ quantity }} in stock",
       "inventory_low_stock": "Low stock",
@@ -450,9 +453,19 @@
       "new_estimated_total": "New estimated total",
       "note": "Order special instructions",
       "checkout": "Check out",
+      "ssd_offer": {
+        "title": "Cheaper together: SSD −{{ percent }}%",
+        "sata": "2.5\" SATA",
+        "nvme": "M.2 NVMe – check that you have the slot",
+        "add": "Add"
+      },
       "reassurance": {
-        "dispatch": "Ships within 1–2 business days",
-        "payment": "Pay on delivery or prepay to a PrivatBank card",
+        "delivery": "Nova Poshta delivery",
+        "delivery_short": "Nova Poshta delivery",
+        "payment_or_transfer": "Pay on delivery or prepayment",
+        "payment_on_receipt": "Pay on delivery",
+        "returns_short": "Return or exchange within 14 days",
+        "payment": "Pay on delivery or prepayment",
         "returns": "Warranty. Return or exchange within 14 days",
         "help": "Questions? Call:",
         "note_placeholder": "For example: a good time to call or delivery wishes"
@@ -629,6 +642,20 @@
       "heading": "Best sellers",
       "view_all": "View all",
       "view_all_mobile": "View all best sellers"
+    },
+    "quick_filters": {
+      "additional_properties_label": "What is the memory for?",
+      "additional_properties_order_html": "For laptop,For PC",
+      "frequency_label": "Which speed?",
+      "interface_label": "What are you connecting?",
+      "interfaces": {
+        "rs232": "COM port (RS232)",
+        "rs485": "RS485 / RS422",
+        "rj45": "Cisco console (RJ45)",
+        "ttl": "TTL / UART",
+        "can": "CAN",
+        "ethernet": "Ethernet"
+      }
     },
     "charger_finder": {
       "brands_label": "Which laptop?",
@@ -856,7 +883,10 @@
     },
     "checkout": {
       "payment": {
-        "card_fields_unavailable_html": "Credit and debit card payments are currently unavailable.<br> <a href=\"%{current_url}\">Refresh the page</a> or try again later.",
+        "card_fields_unavailable_html": {
+          "few": "Credit and debit card payments are currently unavailable.<br><a href=\"%{current_url}\">Refresh this page</a> or try another payment method.",
+          "many": "Credit and debit card payments are currently unavailable.<br><a href=\"%{current_url}\">Refresh this page</a> or try another payment method."
+        },
         "crypto_payment_method": {
           "cashback_descriptor": {
             "few": "You will receive cashback in %{count} days",
@@ -1186,7 +1216,10 @@
         "collapse_component_information": {
           "few": "Hide units (%{count})",
           "many": "Hide units (%{count})"
-        }
+        },
+        "free_shipping_discount_label": "At the carrier's rates",
+        "free_total_label": "At the carrier's rates",
+        "free_shipping_total_label": "At the carrier's rates"
       },
       "shipping": {
         "subscription_delivery_description": {
@@ -1296,7 +1329,9 @@
         "split_shipping_arrives_in_shipments": {
           "few": "Will arrive in %{count} shipments",
           "many": "Will arrive in %{count} shipments"
-        }
+        },
+        "free_rate_label": "At the carrier's rates",
+        "split_shipping_option_free": "At the carrier's rates"
       },
       "local_pickup": {
         "all_stores_far_away": {
@@ -1665,6 +1700,12 @@
           "few": "First shipments: {{options}}",
           "many": "First shipments: {{options}}"
         }
+      },
+      "delivery_options": {
+        "free_total_label": "At the carrier's rates"
+      },
+      "payment_summary": {
+        "free_label": "At the carrier's rates"
       }
     },
     "errors": {

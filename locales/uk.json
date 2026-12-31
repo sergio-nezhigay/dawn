@@ -194,6 +194,9 @@
       "value_unavailable": "{{ option_value }} — Недоступно",
       "variant_sold_out_or_unavailable": "Варіант розпроданий або недоступний",
       "dispatch_time": "Відправка протягом 1–2 робочих днів",
+      "dispatch_time_short": "Відправка протягом 2–5 робочих днів",
+      "dispatch_time_week": "Відправка протягом 4–8 робочих днів",
+      "dispatch_time_order": "Термін відправки уточнить менеджер",
       "inventory_in_stock": "В наявності",
       "inventory_in_stock_show_count": "В наявності: {{ quantity }}",
       "inventory_low_stock": "Закінчується",
@@ -441,9 +444,19 @@
       "remove_title": "Видалити «{{ title }}»",
       "note": "Додати коментар до замовлення",
       "checkout": "Оформити замовлення",
+      "ssd_offer": {
+        "title": "Разом дешевше: SSD −{{ percent }}%",
+        "sata": "2,5\" SATA",
+        "nvme": "M.2 NVMe – перевірте, чи є слот",
+        "add": "Додати"
+      },
       "reassurance": {
-        "dispatch": "Відправка протягом 1–2 робочих днів",
-        "payment": "Оплата при отриманні або передоплата на картку ПриватБанку",
+        "delivery": "Доставка Новою Поштою",
+        "delivery_short": "Доставка Новою Поштою",
+        "payment_or_transfer": "Оплата при отриманні або передоплата",
+        "payment_on_receipt": "Оплата при отриманні",
+        "returns_short": "Повернення або обмін протягом 14 днів",
+        "payment": "Оплата при отриманні або передоплата",
         "returns": "Гарантія. Повернення або обмін протягом 14 днів",
         "help": "Питання? Телефонуйте:",
         "note_placeholder": "Наприклад: зручний час для дзвінка або побажання щодо доставки"
@@ -629,6 +642,20 @@
       "heading": "Найчастіше купують",
       "view_all": "Дивитися всі",
       "view_all_mobile": "Дивитися всі хіти"
+    },
+    "quick_filters": {
+      "additional_properties_label": "Для чого пам'ять?",
+      "additional_properties_order_html": "Для ноутбука,Для комп'ютера",
+      "frequency_label": "Яка частота?",
+      "interface_label": "Що підключаєте?",
+      "interfaces": {
+        "rs232": "COM-порт (RS232)",
+        "rs485": "RS485 / RS422",
+        "rj45": "Консоль Cisco (RJ45)",
+        "ttl": "TTL / UART",
+        "can": "CAN",
+        "ethernet": "Ethernet"
+      }
     },
     "charger_finder": {
       "brands_label": "Для якого ноутбука?",
@@ -872,7 +899,7 @@
         "optional_first_name_label": "Ім'я",
         "last_name_label": "Прізвище",
         "address_title": "Адреса",
-        "address1_label": "Номер відділення нової пошти (або адреса для доставки кур'єром)",
+        "address1_label": "№ відділення НП або адреса для кур'єра",
         "city_label": "Населений пункт",
         "postal_code_label": "Індекс (залиште 12345)",
         "postal_code_placeholder": "Індекс (залиште 12345)",
@@ -888,7 +915,7 @@
         "card_fields_unavailable_html": "Платежі кредитними та дебетовими картками зараз недоступні.<br> <a href=\"%{current_url}\">Оновіть сторінку</a> або повторіть спробу пізніше.",
         "title": "Оплата",
         "billing_address_title": "Платник",
-        "same_billing_address_label": "Така ж, як адреса доставка",
+        "same_billing_address_label": "Той самий, що й отримувач",
         "different_billing_address_label": "Використати іншу адресу для платника",
         "markets_pro_disclaimer_privacy_policy": "Конфіденціальність",
         "card_security_notice": "Усі платежі захищені та зашифровані"
@@ -1033,7 +1060,7 @@
         "multiple_shipping_lines_label": "Загалом",
         "title": "Підсумок замовлення",
         "discount_discovery": {
-          "add_code": "Застосована знижка"
+          "add_code": "Додати код знижки"
         },
         "number_items": {
           "one": "{{ count }} товар",

@@ -267,6 +267,7 @@
 
                   {%- assign dispatch_id = 'Dispatch-' | append: section.id -%}
                   {%- render 'product-dispatch-line',
+                    product: product,
                     variant: product.selected_or_first_available_variant,
                     id: dispatch_id
                   -%}
@@ -412,7 +413,7 @@
                 {%- endif -%}
               {%- endif -%}
             </p>
-            {%- render 'product-dispatch-line', variant: _v -%}
+            {%- render 'product-dispatch-line', product: product, variant: _v -%}
 
             {%- assign sidebar_form_id = product_form_id | append: '-sidebar' -%}
             {% comment %} <product-form> submits via AJAX and opens the cart drawer; a bare form redirects to /cart. {% endcomment %}

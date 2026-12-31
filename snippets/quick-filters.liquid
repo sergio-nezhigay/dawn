@@ -1,0 +1,170 @@
+{%- doc -%}
+  One row of filter buttons (look: assets/section-charger-finder.css), used two ways:
+  - entries: memory pages, above the products. A button replaces the choice in its own group and keeps the other
+    filters; values with no products are hidden. Renders nothing for collections not listed.
+    Key "interface" (USB-COM page): RS485 has its own page, so its button is a normal link there. That page shows the
+    same row, and all its buttons lead back to the USB-COM page.
+  - brands: charger page (sections/charger-adapter-finder.liquid). A button sets only the brand and drops the other
+    filters, so every brand stays visible and never leads to 0 products.
+  "All" clears every filter. <facet-remove> turns taps into AJAX; assets/facets.js refreshes [data-filter-view] after
+  any filter change. The caller adds the .charger-finder wrapper.
+  Filter values come HTML-escaped (an apostrophe is &#39;), so it is put back before url_encode.
+
+  @param {string} [entries] - Comma-separated handle:key pairs; key = specifications metafield key or "interface", "a+b" = two groups
+  @param {string} [brands] - Comma-separated brands (values of the compatibility filter), in button order
+{%- enddoc -%}
+{%- liquid
+  assign entry_list = entries | split: ','
+  for entry in entry_list
+    assign entry_parts = entry | split: ':'
+    assign entry_handle = entry_parts.first | strip
+    if entry_handle == collection.handle
+      assign keys = entry_parts.last | strip | split: '+'
+      break
+    endif
+  endfor
+  if brands
+    assign namespace = 'cable'
+    assign keys = 'compatible_brands' | split: ','
+    assign clear_url = collection.url
+    assign label_key = 'sections.charger_finder.brands_label'
+  else
+    assign namespace = 'specifications'
+    assign label_key = 'sections.quick_filters.' | append: keys.first | append: '_label'
+  endif
+  if keys.first == 'interface'
+    assign namespace = 'custom'
+    assign keys = '777' | split: ','
+    assign interfaces = 'RS232,RS485,RJ45,TTL,CAN,Ethernet'
+    assign rs485_url = collections['rs485'].url
+    if collection.handle == 'rs485'
+      assign hub_url = collections['perehonhik_com_usb'].url
+      assign keys = nil
+    endif
+  endif
+  assign has_filters = false
+  assign any_active = false
+  assign shown = 0
+-%}
+{%- capture groups -%}
+  {%- if hub_url -%}
+    {%- assign has_filters = true -%}
+    {%- assign any_active = true -%}
+    {%- assign names = interfaces | split: ',' -%}
+    {%- for name in names -%}
+      {%- assign interface_key = 'sections.quick_filters.interfaces.' | append: name | downcase -%}
+      <li>
+        <a
+          class="charger-finder__chip{% if name == 'RS485' %} is-active{% endif %}"
+          href="{% if name == 'RS485' %}{{ collection.url }}{% else %}{{ hub_url }}?filter.p.m.custom.777={{ name }}{% endif %}"
+          {% if name == 'RS485' %}
+            aria-current="page"
+          {% endif %}
+        >
+          {{- interface_key | t -}}
+        </a>
+      </li>
+    {%- endfor -%}
+  {%- endif -%}
+  {%- for key in keys -%}
+    {%- assign param = 'filter.p.m.' | append: namespace | append: '.' | append: key -%}
+    {%- for filter in collection.filters -%}
+      {%- if filter.param_name != param -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign has_filters = true
+        if filter.active_values.size > 0
+          assign any_active = true
+        endif
+        assign base_url = clear_url | default: filter.url_to_remove
+        if base_url contains '?'
+          assign base_url = base_url | append: '&'
+        else
+          assign base_url = base_url | append: '?'
+        endif
+        # Main choices first; values not named here are left to the filter panel. Speeds: fastest first
+        case key
+          when 'compatible_brands'
+            assign names = brands | replace: ', ', ',' | split: ','
+          when 'additional_properties'
+            assign names = 'sections.quick_filters.additional_properties_order_html' | t | split: ','
+          when '777'
+            assign names = interfaces | split: ','
+          when 'type'
+            assign names = 'DDR4,DDR3,DDR3L,DDR5' | split: ','
+          else
+            assign names = filter.values | map: 'label' | reverse
+        endcase
+      -%}
+      {%- if shown > 0 -%}
+        <li class="charger-finder__sep" aria-hidden="true"></li>
+      {%- endif -%}
+      {%- for name in names -%}
+        {%- for value in filter.values -%}
+          {%- liquid
+            assign value_name = value.label
+            assign label = value.label
+            assign value_encoded = value.value | url_encode
+            # Apple is translated in the Russian filter; .liquid files can't hold Cyrillic: compare its url_encode form
+            case value_encoded
+              when 'Apple', '%D0%AF%D0%B1%D0%BB%D0%BE%D0%BA%D0%BE'
+                assign value_name = 'Apple'
+                assign label = 'Apple MagSafe'
+              when 'Microsoft'
+                assign label = 'Surface'
+            endcase
+            assign page_url = nil
+            if key == '777'
+              assign interface_key = 'sections.quick_filters.interfaces.' | append: value.value | downcase
+              assign label = interface_key | t
+              if value.value == 'RS485'
+                assign page_url = rs485_url
+              endif
+            endif
+          -%}
+          {%- if value_name == name -%}
+            {%- if value.count > 0 or value.active or brands -%}
+              {%- assign shown = shown | plus: 1 -%}
+              <li>
+                {%- unless page_url -%}<facet-remove>{%- endunless -%}
+                  <a
+                    class="charger-finder__chip{% if value.active %} is-active{% endif %}"
+                    href="{% if page_url %}{{ page_url }}{% elsif value.active %}{{ clear_url | default: value.url_to_remove }}{% else %}{{ base_url }}{{ filter.param_name }}={{ value.value | replace: '&#39;', "'" | url_encode }}{% endif %}"
+                    {% if value.active %}
+                      aria-current="true"
+                    {% endif %}
+                  >
+                    {{- label | escape -}}
+                  </a>
+                {%- unless page_url -%}</facet-remove>{%- endunless -%}
+              </li>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- comment -%} The row stays even when nothing matches (only "All" left), so facets.js always has it to refresh {%- endcomment -%}
+{%- if has_filters -%}
+  <p class="charger-finder__label" id="QuickFilters-{{ section.id }}">{{ label_key | t }}</p>
+  <ul
+    class="charger-finder__chips list-unstyled"
+    aria-labelledby="QuickFilters-{{ section.id }}"
+    data-filter-view="buttons"
+  >
+    <li>
+      {%- unless hub_url -%}<facet-remove>{%- endunless -%}
+        <a
+          class="charger-finder__chip{% unless any_active %} is-active{% endunless %}"
+          href="{{ hub_url | default: collection.url }}"
+          {% unless any_active %}
+            aria-current="true"
+          {% endunless %}
+        >
+          {{- 'sections.charger_finder.all' | t -}}
+        </a>
+      {%- unless hub_url -%}</facet-remove>{%- endunless -%}
+    </li>
+    {{ groups }}
+  </ul>
+{%- endif -%}

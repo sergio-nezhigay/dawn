@@ -2024,3 +2024,11 @@ a.product__text {
 .product__wide-description [class*="cols"] > * {
   min-width: 0;
 }
+
+/* Phones: the chat app's round button waits until the buy button has moved up past it (script in buy-buttons.liquid).
+   Only the round button is hidden, never the whole .shop-chat-interface: the chat window lives inside it. */
+@media screen and (max-width: 749px) {
+  .buy-button-not-passed .shop-chat-interface:not(.open) .shop-chat-main-bubble {
+    visibility: hidden;
+  }
+}

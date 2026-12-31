@@ -1445,6 +1445,17 @@
         "info": "t:settings_schema.cart.settings.cart_drawer.collection.info"
       },
       {
+        "type": "range",
+        "id": "ssd_offer_percent",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "unit": "%",
+        "default": 7,
+        "label": "t:settings_schema.cart.settings.ssd_offer_percent.label",
+        "info": "t:settings_schema.cart.settings.ssd_offer_percent.info"
+      },
+      {
         "type": "color_scheme",
         "id": "cart_color_scheme",
         "label": "t:sections.all.colors.label",

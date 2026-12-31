@@ -141,6 +141,12 @@ class CartItems extends HTMLElement {
         section: document.getElementById('main-cart-footer').dataset.id,
         selector: '.js-contents',
       },
+      {
+        // The dispatch term depends on the products in the cart
+        id: 'main-cart-footer',
+        section: document.getElementById('main-cart-footer').dataset.id,
+        selector: '.cart-reassurance',
+      },
     ];
   }
 
@@ -150,7 +156,7 @@ class CartItems extends HTMLElement {
     const body = JSON.stringify({
       line,
       quantity,
-      sections: this.getSectionsToRender().map((section) => section.section),
+      sections: [...new Set(this.getSectionsToRender().map((section) => section.section))],
       sections_url: window.location.pathname,
     });
     const eventTarget = event.currentTarget instanceof CartRemoveButton ? 'clear' : 'change';

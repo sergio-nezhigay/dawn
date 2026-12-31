@@ -222,7 +222,7 @@
   }
 }
 
-/* Charger adapters: plug size + power on the image, fitting laptop brands under the title */
+/* Charger adapters: plug size + power on the image, fitting laptop brands under the title. Memory: type + speed */
 .product-card__specs {
   position: absolute;
   top: 0;
